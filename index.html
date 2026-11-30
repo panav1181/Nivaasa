@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta name="google-site-verification" content="5hnaKRI9TXZqxsAJO1_KpLeX5Ysc24b6pON18j1REOI" />
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nivaasa — Match With Compatible Roommates Before You Rent</title>
 <meta name="description" content="Nivaasa helps students and young professionals in India find compatible roommates based on budget, sleep schedule, and lifestyle before sharing a home." />
 <meta name="robots" content="index, follow" />
@@ -36,7 +37,8 @@
 .survey-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:11px;font-weight:800;color:#5f6d60}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);font-size:12px}
 .survey-actions{display:flex;gap:10px;margin-top:20px}.survey-actions button{flex:1}.survey-hint{font-size:10px;color:#899287;line-height:1.5;margin-top:12px}
 @media(max-width:520px){.survey{padding:18px}.survey-grid{grid-template-columns:1fr}}
-</style></head>
+</style>
+</head>
 <body>
 <header class="top">
  <div class="brand" onclick="go('discover')"><div class="mark">⌂</div>nivaasa.</div>
@@ -49,9 +51,10 @@
  </nav>
  <div class="topright">
   <div class="city" id="headerCity">⌖ &nbsp; Bengaluru, India</div>
-  <img class="mini-avatar" onclick="go('profile')" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces" onerror="imgFallback(this,'You')">
+  <img class="mini-avatar" alt="You" onclick="go('profile')" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces">
  </div>
 </header>
+
 <main class="shell">
 <section class="page active" id="discover">
  <div class="head"><div><div class="eyebrow">SMARTMATCH · YOUR NEXT CHAPTER</div><h1>Find your people.</h1><div class="sub">The right roommate can make a new city feel like home.</div></div><span class="demo">DEMO EXPERIENCE</span></div>
@@ -65,12 +68,57 @@
  <div class="filters"><button class="filter on" onclick="setTag('All',this)">All</button><button class="filter" onclick="setTag('Early riser',this)">Early risers</button><button class="filter" onclick="setTag('Non-smoker',this)">Non-smokers</button><button class="filter" onclick="setTag('Quiet',this)">Quiet living</button><button class="filter" onclick="setTag('Fitness',this)">Fitness</button><button class="filter" onclick="setTag('Vegetarian',this)">Vegetarian</button></div>
  <div class="profile-grid" id="profiles"></div>
 </section>
-<section class="page" id="connections"><div class="eyebrow">YOUR PEOPLE</div><div class="head"><div><h1>Connections.</h1><div class="sub">Mutual interest is where a conversation begins.</div></div><span class="demo">DEMO ONLY</span></div><div class="section"><h2>People you've liked</h2></div><div class="matchlist" id="liked"></div><div class="section"><h2>How matching works</h2></div><div class="panel"><h3>From interest to connection</h3><p class="sub">In the full Nivaasa experience, when two students express interest in each other, they become a match and can start a conversation. This prototype records your interest locally; it does not send messages or create real matches.</p></div></section>
-<section class="page" id="homes"><div class="eyebrow">THE NEXT STEP · BUDGETSYNC</div><div class="head"><div><h1>Find a home together.</h1><div class="sub">Once you've found your people, explore spaces that fit your combined plans.</div></div><span class="demo">SECONDARY FEATURE</span></div><div class="intro"><div><div class="eyebrow">ROOMMATES FIRST. HOME SECOND.</div><h2>Make the shortlist together.</h2><p>Compare shared rent, deposits and essentials before deciding where to live.</p></div></div><div class="property-grid" id="properties"></div><p class="sub" style="font-size:10px;margin-top:15px">All properties, prices and availability are fictional demo data. No property, owner or listing has been verified.</p></section>
-<section class="page" id="groups"><div class="eyebrow">GROUPMATCH</div><div class="head"><div><h1>Find your circle.</h1><div class="sub">Build a compatible group of two or three future flatmates.</div></div><span class="demo">DEMO FEATURE</span></div><div class="intro"><div><div class="eyebrow">SHARED LIVING, BETTER PLANNED</div><h2>Good chemistry. Shared goals.</h2><p>Bring together people with similar budgets, routines and expectations before choosing a place.</p></div><button class="btn light" onclick="toast('Group creation is a demo interaction')">Create a group</button></div><div class="profile-grid" id="groupcards"></div></section>
-<section class="page" id="profile"><div class="eyebrow">YOUR ACCOUNT</div><div class="head"><div><h1>Your profile.</h1><div class="sub">Show future roommates what living with you might look like.</div></div><span class="demo">SAMPLE PROFILE</span></div><div class="profile-hero"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces" onerror="imgFallback(this,'You')"><div><h2><span id="profileName">Ananya Kapoor, 19</span></h2><div class="meta" id="profileMeta">Design student · Bengaluru · Moving in July</div><div class="demo" style="display:inline-block;margin-top:8px">DEMO · NOT VERIFIED</div></div></div><div style="display:flex;justify-content:flex-end;margin:12px 0 18px"><button class="btn outline" onclick="resetSavedProfile()">↻ Reset profile & start again</button></div><div class="section"><h2>Your living preferences</h2><button class="link" onclick="document.getElementById('onboard').classList.add('show')">Edit preferences</button></div><div class="pref-grid"><div class="pref">☼<b>Daily routine</b><span id="prefRoutine">Early bird · Study-focused</span></div><div class="pref">⌂<b>Home environment</b><span id="prefClean">Clean · Calm · Friendly</span></div><div class="pref">₹<b>Monthly budget</b><span id="prefBudget">₹7,000 – ₹9,000</span></div><div class="pref">♧<b>Food preference</b><span id="prefFood">Vegetarian</span></div><div class="pref">♫<b>Social lifestyle</b><span id="prefSocial">Occasional guests · Music</span></div><div class="pref">◷<b>Sleep schedule</b><span id="prefSleep">10:30 PM – 6:30 AM</span></div></div><div class="section"><h2>SafeConnect</h2></div><div class="panel"><h3>Trust, at every step.</h3><p class="sub">A future version can support identity checks, reporting, blocking and profile visibility controls. This demo does not verify identities or listings.</p></div></section>
+
+<section class="page" id="connections">
+ <div class="eyebrow">YOUR PEOPLE</div>
+ <div class="head"><div><h1>Connections.</h1><div class="sub">Mutual interest is where a conversation begins.</div></div><span class="demo">DEMO ONLY</span></div>
+ <div class="section"><h2>People you've liked</h2></div>
+ <div class="matchlist" id="liked"></div>
+ <div class="section"><h2>How matching works</h2></div>
+ <div class="panel"><h3>From interest to connection</h3><p class="sub">In the full Nivaasa experience, when two students express interest in each other, they become a match and can start a conversation. This prototype records your interest locally; it does not send messages or create real matches.</p></div>
+</section>
+
+<section class="page" id="homes">
+ <div class="eyebrow">THE NEXT STEP · BUDGETSYNC</div>
+ <div class="head"><div><h1>Find a home together.</h1><div class="sub">Once you've found your people, explore spaces that fit your combined plans.</div></div><span class="demo">SECONDARY FEATURE</span></div>
+ <div class="intro"><div><div class="eyebrow">ROOMMATES FIRST. HOME SECOND.</div><h2>Make the shortlist together.</h2><p>Compare shared rent, deposits and essentials before deciding where to live.</p></div></div>
+ <div class="property-grid" id="properties"></div>
+ <p class="sub" style="font-size:10px;margin-top:15px">All properties, prices and availability are fictional demo data. No property, owner or listing has been verified.</p>
+</section>
+
+<section class="page" id="groups">
+ <div class="eyebrow">GROUPMATCH</div>
+ <div class="head"><div><h1>Find your circle.</h1><div class="sub">Build a compatible group of two or three future flatmates.</div></div><span class="demo">DEMO FEATURE</span></div>
+ <div class="intro"><div><div class="eyebrow">SHARED LIVING, BETTER PLANNED</div><h2>Good chemistry. Shared goals.</h2><p>Bring together people with similar budgets, routines and expectations before choosing a place.</p></div><button class="btn light" onclick="toast('Group creation is a demo interaction')">Create a group</button></div>
+ <div class="profile-grid" id="groupcards"></div>
+</section>
+
+<section class="page" id="profile">
+ <div class="eyebrow">YOUR ACCOUNT</div>
+ <div class="head"><div><h1>Your profile.</h1><div class="sub">Show future roommates what living with you might look like.</div></div><span class="demo">SAMPLE PROFILE</span></div>
+ <div class="profile-hero"><img alt="You" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces"><div><h2><span id="profileName">Ananya Kapoor, 19</span></h2><div class="meta" id="profileMeta">Design student · Bengaluru · Moving in July</div><div class="demo" style="display:inline-block;margin-top:8px">DEMO · NOT VERIFIED</div></div></div>
+ <div style="display:flex;justify-content:flex-end;margin:12px 0 18px"><button class="btn outline" onclick="resetSavedProfile()">↻ Reset profile & start again</button></div>
+ <div class="section"><h2>Your living preferences</h2><button class="link" onclick="document.getElementById('onboard').classList.add('show')">Edit preferences</button></div>
+ <div class="pref-grid">
+  <div class="pref">☼<b>Daily routine</b><span id="prefRoutine">Early bird · Study-focused</span></div>
+  <div class="pref">⌂<b>Home environment</b><span id="prefClean">Clean · Calm · Friendly</span></div>
+  <div class="pref">₹<b>Monthly budget</b><span id="prefBudget">₹7,000 – ₹9,000</span></div>
+  <div class="pref">♧<b>Food preference</b><span id="prefFood">Vegetarian</span></div>
+  <div class="pref">♫<b>Social lifestyle</b><span id="prefSocial">Occasional guests · Music</span></div>
+  <div class="pref">◷<b>Sleep schedule</b><span id="prefSleep">10:30 PM – 6:30 AM</span></div>
+ </div>
+ <div class="section"><h2>SafeConnect</h2></div>
+ <div class="panel"><h3>Trust, at every step.</h3><p class="sub">A future version can support identity checks, reporting, blocking and profile visibility controls. This demo does not verify identities or listings.</p></div>
+</section>
 </main>
-<nav class="bottom"><button class="active" data-go="discover"><span>♡</span>Discover</button><button data-go="connections"><span>✉</span>Matches</button><button data-go="homes"><span>⌂</span>Homes</button><button data-go="groups"><span>♧</span>Groups</button><button data-go="profile"><span>◉</span>Profile</button></nav>
+
+<nav class="bottom">
+ <button class="active" data-go="discover"><span>♡</span>Discover</button>
+ <button data-go="connections"><span>✉</span>Matches</button>
+ <button data-go="homes"><span>⌂</span>Homes</button>
+ <button data-go="groups"><span>♧</span>Groups</button>
+ <button data-go="profile"><span>◉</span>Profile</button>
+</nav>
 
 <div class="onboard" id="onboard"><div class="survey">
  <div class="brand" style="font-size:20px"><div class="mark">⌂</div>nivaasa.</div>
@@ -93,95 +141,358 @@
  <div class="survey-hint">Fictional sample profiles. Scores are illustrative and calculated from the preferences entered above.</div>
 </div></div>
 
-<div class="modalbg" id="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
+<div class="modalbg" id="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
 <script>
-const people=[
-{name:"Aarav Mehta",age:20,college:"Christ University",course:"BBA · 2nd year",budget:8500,score:96,photo:"photo-1500648767791-00dcc994a43e",tags:["Early riser","Non-smoker","Neat & organised","Football"],bio:"Business student who enjoys football, weekend café hopping and a clean, peaceful home. Usually up early and likes to keep shared spaces organised.",routine:"Early bird",sleep:"10:30 PM – 6:30 AM",food:"Vegetarian",clean:"Very tidy",social:"Occasional guests",why:[["Budget alignment",98],["Daily routine",95],["Cleanliness",96],["Food habits",100]]},
-{name:"Riya Sharma",age:19,college:"Mount Carmel College",course:"Design · 1st year",budget:9500,score:94,photo:"photo-1534528741775-53994a69daeb",tags:["Creative","Non-smoker","Social","Music"],bio:"Design student, amateur photographer and music lover. I enjoy meeting new people but also value my quiet time.",routine:"Night owl",sleep:"12:30 AM – 8:00 AM",food:"Eggetarian",clean:"Organised",social:"Friendly & social",why:[["Budget alignment",92],["Daily routine",89],["Cleanliness",96],["Food habits",99]]},
-{name:"Kabir Das",age:21,college:"RV College of Engineering",course:"Engineering · 3rd year",budget:7500,score:91,photo:"photo-1506794778202-cad84cf45f1d",tags:["Fitness","Non-smoker","Balanced routine","Gaming"],bio:"Engineering student who likes fitness, gaming and trying new food spots. Pretty balanced routine and easygoing at home.",routine:"Balanced",sleep:"11:30 PM – 7:00 AM",food:"Non-vegetarian",clean:"Moderately tidy",social:"Occasional guests",why:[["Budget alignment",96],["Daily routine",91],["Cleanliness",87],["Food habits",90]]},
-{name:"Meera Nair",age:20,college:"PES University",course:"Psychology · 2nd year",budget:9000,score:89,photo:"photo-1524504388940-b1c1722653e1",tags:["Quiet","Vegetarian","Early riser","Reader"],bio:"Psychology student and bookworm. I love slow mornings, plants and a calm home environment.",routine:"Early bird",sleep:"10:00 PM – 6:00 AM",food:"Vegetarian",clean:"Very tidy",social:"Quiet home",why:[["Budget alignment",91],["Daily routine",98],["Cleanliness",97],["Food habits",100]]},
-{name:"Dev Malhotra",age:21,college:"Christ University",course:"Economics · 3rd year",budget:10500,score:87,photo:"photo-1507003211169-0a1dd7228f2d",tags:["Social","Non-smoker","Cooking","Balanced"],bio:"Economics student who enjoys cooking, cricket and meeting people. I like a home that's friendly but not chaotic.",routine:"Balanced",sleep:"11:00 PM – 7:00 AM",food:"Non-vegetarian",clean:"Organised",social:"Social",why:[["Budget alignment",83],["Daily routine",92],["Cleanliness",90],["Food habits",85]]},
-{name:"Ishita Roy",age:19,college:"Jain University",course:"Media Studies · 1st year",budget:8000,score:85,photo:"photo-1529139574466-a303027c1d8b",tags:["Creative","Quiet","Non-smoker","Yoga"],bio:"Media student who enjoys yoga, films and discovering independent cafés. I appreciate a tidy, calm space.",routine:"Balanced",sleep:"11:00 PM – 7:00 AM",food:"Vegetarian",clean:"Organised",social:"Quiet home",why:[["Budget alignment",94],["Daily routine",88],["Cleanliness",91],["Food habits",100]]},
-{name:"Jacqueline Fernandes",age:20,college:"St. Joseph’s University",course:"Psychology · 2nd year",budget:11000,score:82,photo:"photo-1531123897727-8f129e1688ce",tags:["Night owl","Social","Non-vegetarian","Music"],bio:"Psychology student who loves live music, late-night conversations and hosting friends occasionally. I’m relaxed about routines and prefer a lively, welcoming home.",routine:"Night owl",sleep:"1:00 AM – 9:00 AM",food:"Non-vegetarian",clean:"Relaxed",social:"Friendly & social",why:[["Budget alignment",82],["Daily routine",92],["Cleanliness",55],["Food habits",55]]},
-{name:"Siddharth Malhotra",age:22,college:"PES University",course:"Computer Science · 4th year",budget:7000,score:78,photo:"photo-1506794778202-cad84cf45f1d",tags:["Early bird","Quiet","Vegetarian","Study-focused"],bio:"Final-year computer science student preparing for placements. I follow a structured routine, prefer a quiet home and like shared spaces to stay very clean.",routine:"Early bird",sleep:"10:00 PM – 6:00 AM",food:"Vegetarian",clean:"Very tidy",social:"Quiet home",why:[["Budget alignment",88],["Daily routine",95],["Cleanliness",96],["Food habits",100]]}
+const people = [
+  {name:"Aarav Mehta",age:20,college:"Christ University",course:"BBA · 2nd year",budget:8500,score:96,photo:"photo-1500648767791-00dcc994a43e",tags:["Early riser","Non-smoker","Neat & organised","Football"],bio:"Business student who enjoys football, weekend café hopping and a clean, peaceful home. Usually up early and likes to keep shared spaces organised.",routine:"Early bird",sleep:"10:30 PM – 6:30 AM",food:"Vegetarian",clean:"Very tidy",social:"Occasional guests",why:[["Budget alignment",98],["Daily routine",95],["Cleanliness",96],["Food habits",100]]},
+  {name:"Riya Sharma",age:19,college:"Mount Carmel College",course:"Design · 1st year",budget:9500,score:94,photo:"photo-1534528741775-53994a69daeb",tags:["Creative","Non-smoker","Social","Music"],bio:"Design student, amateur photographer and music lover. I enjoy meeting new people but also value my quiet time.",routine:"Night owl",sleep:"12:30 AM – 8:00 AM",food:"Eggetarian",clean:"Organised",social:"Friendly & social",why:[["Budget alignment",92],["Daily routine",89],["Cleanliness",96],["Food habits",99]]},
+  {name:"Kabir Das",age:21,college:"RV College of Engineering",course:"Engineering · 3rd year",budget:7500,score:91,photo:"photo-1506794778202-cad84cf45f1d",tags:["Fitness","Non-smoker","Balanced routine","Gaming"],bio:"Engineering student who likes fitness, gaming and trying new food spots. Pretty balanced routine and easygoing at home.",routine:"Balanced",sleep:"11:30 PM – 7:00 AM",food:"Non-vegetarian",clean:"Moderately tidy",social:"Occasional guests",why:[["Budget alignment",96],["Daily routine",91],["Cleanliness",87],["Food habits",90]]},
+  {name:"Meera Nair",age:20,college:"PES University",course:"Psychology · 2nd year",budget:9000,score:89,photo:"photo-1524504388940-b1c1722653e1",tags:["Quiet","Vegetarian","Early riser","Reader"],bio:"Psychology student and bookworm. I love slow mornings, plants and a calm home environment.",routine:"Early bird",sleep:"10:00 PM – 6:00 AM",food:"Vegetarian",clean:"Very tidy",social:"Quiet home",why:[["Budget alignment",91],["Daily routine",98],["Cleanliness",97],["Food habits",100]]},
+  {name:"Dev Malhotra",age:21,college:"Christ University",course:"Economics · 3rd year",budget:10500,score:87,photo:"photo-1507003211169-0a1dd7228f2d",tags:["Social","Non-smoker","Cooking","Balanced"],bio:"Economics student who enjoys cooking, cricket and meeting people. I like a home that's friendly but not chaotic.",routine:"Balanced",sleep:"11:00 PM – 7:00 AM",food:"Non-vegetarian",clean:"Organised",social:"Social",why:[["Budget alignment",83],["Daily routine",92],["Cleanliness",90],["Food habits",85]]},
+  {name:"Ishita Roy",age:19,college:"Jain University",course:"Media Studies · 1st year",budget:8000,score:85,photo:"photo-1529139574466-a303027c1d8b",tags:["Creative","Quiet","Non-smoker","Yoga"],bio:"Media student who enjoys yoga, films and discovering independent cafés. I appreciate a tidy, calm space.",routine:"Balanced",sleep:"11:00 PM – 7:00 AM",food:"Vegetarian",clean:"Organised",social:"Quiet home",why:[["Budget alignment",94],["Daily routine",88],["Cleanliness",91],["Food habits",100]]},
+  {name:"Jacqueline Fernandes",age:20,college:"St. Joseph's University",course:"Psychology · 2nd year",budget:11000,score:82,photo:"photo-1531123897727-8f129e1688ce",tags:["Night owl","Social","Non-vegetarian","Music"],bio:"Psychology student who loves live music, late-night conversations and hosting friends occasionally. I'm relaxed about routines and prefer a lively, welcoming home.",routine:"Night owl",sleep:"1:00 AM – 9:00 AM",food:"Non-vegetarian",clean:"Relaxed",social:"Friendly & social",why:[["Budget alignment",82],["Daily routine",92],["Cleanliness",55],["Food habits",55]]},
+  {name:"Siddharth Malhotra",age:22,college:"PES University",course:"Computer Science · 4th year",budget:7000,score:78,photo:"photo-1506794778202-cad84cf45f1d",tags:["Early bird","Quiet","Vegetarian","Study-focused"],bio:"Final-year computer science student preparing for placements. I follow a structured routine, prefer a quiet home and like shared spaces to stay very clean.",routine:"Early bird",sleep:"10:00 PM – 6:00 AM",food:"Vegetarian",clean:"Very tidy",social:"Quiet home",why:[["Budget alignment",88],["Daily routine",95],["Cleanliness",96],["Food habits",100]]}
 ];
-const homes=[
-{name:"The Fern House",area:"Koramangala",rent:8200,deposit:16000,sharing:"2 sharing",photo:"photo-1600210492486-724fe5c67fb0",features:["Wi-Fi","Washing machine","Study desk"]},
-{name:"Olive Co-Living",area:"HSR Layout",rent:7500,deposit:15000,sharing:"3 sharing",photo:"photo-1616486338812-3dadae4b4ace",features:["Meals available","Housekeeping","Balcony"]},
-{name:"The Study Loft",area:"Indiranagar",rent:9800,deposit:20000,sharing:"2 sharing",photo:"photo-1600607687939-ce8a6c25118c",features:["Study lounge","Metro nearby","Wi-Fi"]},
-{name:"Maple Residency",area:"BTM Layout",rent:6800,deposit:12000,sharing:"3 sharing",photo:"photo-1600566753086-00f18fb6b3ea",features:["Kitchen","Laundry","Security"]},
-{name:"The Canopy",area:"Jayanagar",rent:8900,deposit:18000,sharing:"2 sharing",photo:"photo-1600607687920-4e2a09cf159d",features:["Furnished","Balcony","Power backup"]},
-{name:"Cedar Student Homes",area:"Marathahalli",rent:7200,deposit:14000,sharing:"3 sharing",photo:"photo-1600566753190-17f0baa2a6c3",features:["Wi-Fi","Common lounge","Laundry"]}
+
+const homes = [
+  {name:"The Fern House",area:"Koramangala",rent:8200,deposit:16000,sharing:"2 sharing",photo:"photo-1600210492486-724fe5c67fb0",features:["Wi-Fi","Washing machine","Study desk"]},
+  {name:"Olive Co-Living",area:"HSR Layout",rent:7500,deposit:15000,sharing:"3 sharing",photo:"photo-1616486338812-3dadae4b4ace",features:["Meals available","Housekeeping","Balcony"]},
+  {name:"The Study Loft",area:"Indiranagar",rent:9800,deposit:20000,sharing:"2 sharing",photo:"photo-1600607687939-ce8a6c25118c",features:["Study lounge","Metro nearby","Wi-Fi"]},
+  {name:"Maple Residency",area:"BTM Layout",rent:6800,deposit:12000,sharing:"3 sharing",photo:"photo-1600566753086-00f18fb6b3ea",features:["Kitchen","Laundry","Security"]},
+  {name:"The Canopy",area:"Jayanagar",rent:8900,deposit:18000,sharing:"2 sharing",photo:"photo-1600607687920-4e2a09cf159d",features:["Furnished","Balcony","Power backup"]},
+  {name:"Cedar Student Homes",area:"Marathahalli",rent:7200,deposit:14000,sharing:"3 sharing",photo:"photo-1600566753190-17f0baa2a6c3",features:["Wi-Fi","Common lounge","Laundry"]}
 ];
-let current=0,liked=[],saved=[],tag="All";
-const image=(id,w=700)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=82`;
-function imgFallback(el,label){
- el.onerror=null;
- const initials=(label||"N").split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
- el.src="data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#dce4d9"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia,serif" font-size="96" fill="#173e31">${initials}</text></svg>`);
+
+let current = 0, liked = [], saved = [], tag = "All", demoUser = null;
+const image = (id, w = 700) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=82`;
+
+document.addEventListener("error", function(e) {
+  if (e.target && e.target.tagName === "IMG" && !e.target.dataset.fallback) {
+    e.target.dataset.fallback = "1";
+    const initials = (e.target.alt || "N").split(" ").map(x => x[0]).join("").slice(0, 2).toUpperCase();
+    e.target.src = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#dce4d9"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia,serif" font-size="96" fill="#173e31">${initials}</text></svg>`
+    );
+  }
+}, true);
+
+function compatibility(p) {
+  if (!demoUser) return p.score;
+  const score = (match) => match ? 100 : 35;
+  const budgetGap = Math.abs(p.budget - demoUser.budget);
+  const budgetScore = budgetGap <= 1000 ? 100 : budgetGap <= 2500 ? 75 : budgetGap <= 4000 ? 50 : 25;
+  const routineScore = score(p.routine === demoUser.routine || p.routine === "Balanced" || demoUser.routine === "Balanced");
+  const cleanScore = score(p.clean === demoUser.clean || (p.clean === "Organised" && demoUser.clean === "Very tidy") || (p.clean === "Very tidy" && demoUser.clean === "Organised"));
+  const foodScore = score(demoUser.food === "No preference" || p.food === demoUser.food);
+  const socialScore = score(p.social === demoUser.social || (p.social === "Occasional guests" && demoUser.social === "Balanced / occasional guests") || (p.social === "Balanced / occasional guests" && demoUser.social === "Occasional guests"));
+  const sleepScore = score((p.routine === "Night owl" && demoUser.sleep.includes("11:30 PM")) || (p.routine === "Early bird" && demoUser.sleep.includes("10:30 PM")) || p.routine === demoUser.routine);
+  p.why = [
+    ["Budget alignment", budgetScore],
+    ["Daily routine", routineScore],
+    ["Cleanliness", cleanScore],
+    ["Food habits", foodScore],
+    ["Social lifestyle", socialScore],
+    ["Sleep schedule", sleepScore]
+  ];
+  return Math.round(budgetScore * 0.25 + routineScore * 0.20 + cleanScore * 0.20 + foodScore * 0.15 + socialScore * 0.10 + sleepScore * 0.10);
 }
 
-let demoUser=null;
-function compatibility(p){
- if(!demoUser)return p.score;
- const score=(match)=>match?100:35;
- const budgetGap=Math.abs(p.budget-demoUser.budget);
- const budgetScore=budgetGap<=1000?100:budgetGap<=2500?75:budgetGap<=4000?50:25;
- const routineScore=score(p.routine===demoUser.routine || p.routine==="Balanced" || demoUser.routine==="Balanced");
- const cleanScore=score(p.clean===demoUser.clean || (p.clean==="Organised" && demoUser.clean==="Very tidy") || (p.clean==="Very tidy" && demoUser.clean==="Organised"));
- const foodScore=score(demoUser.food==="No preference" || p.food===demoUser.food);
- const socialScore=score(p.social===demoUser.social || (p.social==="Occasional guests" && demoUser.social==="Balanced / occasional guests") || (p.social==="Balanced / occasional guests" && demoUser.social==="Occasional guests"));
- const sleepScore=score((p.routine==="Night owl" && demoUser.sleep.includes("11:30 PM")) || (p.routine==="Early bird" && demoUser.sleep.includes("10:30 PM")) || p.routine===demoUser.routine);
- p.why=[["Budget alignment",budgetScore],["Daily routine",routineScore],["Cleanliness",cleanScore],["Food habits",foodScore],["Social lifestyle",socialScore],["Sleep schedule",sleepScore]];
- return Math.round(budgetScore*.25+routineScore*.20+cleanScore*.20+foodScore*.15+socialScore*.10+sleepScore*.10);
-}
-function updateMatches(){
- people.forEach(p=>p.score=compatibility(p));
- people.sort((a,b)=>b.score-a.score);
- current=0;renderFeature();renderProfiles();
- document.getElementById("groupcards").innerHTML=people.slice(0,3).map(personCard).join("");
-}
-function validateAgeField(){
- const field=document.getElementById("sage"),error=document.getElementById("ageError");
- const age=Number(field.value),valid=field.value.trim()!==""&&Number.isInteger(age)&&age>=18&&age<=35;
- field.setCustomValidity(valid?"":"Enter a whole-number age between 18 and 35.");
- if(error)error.style.display=field.value.trim()!==""&&age<18?"block":"none";
- return valid;
+function updateMatches() {
+  people.forEach(p => p.score = compatibility(p));
+  people.sort((a, b) => b.score - a.score);
+  current = 0;
+  renderFeature();
+  renderProfiles();
+  document.getElementById("groupcards").innerHTML = people.slice(0, 3).map(personCard).join("");
 }
 
-function createDemoProfile(){
- if(!validateAgeField()){document.getElementById('sage').reportValidity();return;}
- demoUser={name:document.getElementById("sname").value.trim()||"Student",age:document.getElementById("sage").value||"19",city:document.getElementById("scity").value,college:document.getElementById("scollege").value.trim()||"Student",budget:+document.getElementById("sbudget").value,routine:document.getElementById("sroutine").value,sleep:document.getElementById("ssleep").value,clean:document.getElementById("sclean").value,food:document.getElementById("sfood").value,social:document.getElementById("ssocial").value};
- try{localStorage.setItem("nivaasaDemoProfile",JSON.stringify(demoUser))}catch(e){}
- showUserProfile();document.getElementById("onboard").classList.remove("show");updateMatches();toast("Your profile is ready. Matches personalised!");
-}
-function showUserProfile(){
- document.getElementById("profileName").textContent=demoUser.name+", "+demoUser.age;
- document.getElementById("profileMeta").textContent=demoUser.college+" · "+demoUser.city+" · Looking for a roommate";
- document.getElementById("headerCity").innerHTML="⌖ &nbsp; "+demoUser.city+", India";
- document.getElementById("prefRoutine").textContent=demoUser.routine;
- document.getElementById("prefClean").textContent=demoUser.clean;
- document.getElementById("prefBudget").textContent="Up to ₹"+demoUser.budget.toLocaleString("en-IN");
- document.getElementById("prefFood").textContent=demoUser.food;
- document.getElementById("prefSocial").textContent=demoUser.social;
- document.getElementById("prefSleep").textContent=demoUser.sleep;
-}
-function resetSurvey(){
- document.getElementById("sname").value="";document.getElementById("sage").value="19";validateAgeField();
- document.getElementById("scollege").value="";document.getElementById("scity").value="Bengaluru";
- document.getElementById("sbudget").value="8000";document.getElementById("sroutine").value="Early bird";
- document.getElementById("ssleep").value="Regular (10:30 PM–12 AM)";document.getElementById("sclean").value="Organised";
- document.getElementById("sfood").value="Vegetarian";document.getElementById("ssocial").value="Balanced / occasional guests";
-}
-function resetSavedProfile(){
- if(!confirm("Reset your Nivaasa profile? Your saved profile details will be cleared and the onboarding form will reopen."))return;
- try{localStorage.removeItem("nivaasaDemoProfile")}catch(e){}
- demoUser=null;
- resetSurvey();
- document.getElementById("onboard").classList.add("show");
- toast("Profile reset. Please create your profile again.");
+function validateAgeField() {
+  const field = document.getElementById("sage"), error = document.getElementById("ageError");
+  const age = Number(field.value), valid = field.value.trim() !== "" && Number.isInteger(age) && age >= 18 && age <= 35;
+  field.setCustomValidity(valid ? "" : "Enter a whole-number age between 18 and 35.");
+  if (error) error.style.display = field.value.trim() !== "" && age < 18 ? "block" : "none";
+  return valid;
 }
 
-function loadDemoProfile(){
- let savedProfile=null;try{savedProfile=JSON.parse(localStorage.getItem("nivaasaDemoProfile")||"null")}catch(e){}
- if(savedProfile){demoUser=savedProfile;document.getElementById("sname").value=savedProfile.name;document.getElementById("sage").value=savedProfile.age;document.getElementById("scity").value=savedProfile.city;document.getElementById("scollege").value=savedProfile.college;document.getElementById("sbudget").value=String(savedProfile.budget);document.getElementById("sroutine").value=savedProfile.routine;document.getElementById("ssleep").value=savedProfile.sleep;document.getElementById
+function createDemoProfile() {
+  if (!validateAgeField()) { document.getElementById("sage").reportValidity(); return; }
+  demoUser = {
+    name: document.getElementById("sname").value.trim() || "Student",
+    age: document.getElementById("sage").value || "19",
+    city: document.getElementById("scity").value,
+    college: document.getElementById("scollege").value.trim() || "Student",
+    budget: +document.getElementById("sbudget").value,
+    routine: document.getElementById("sroutine").value,
+    sleep: document.getElementById("ssleep").value,
+    clean: document.getElementById("sclean").value,
+    food: document.getElementById("sfood").value,
+    social: document.getElementById("ssocial").value
+  };
+  try { localStorage.setItem("nivaasaDemoProfile", JSON.stringify(demoUser)); } catch (e) {}
+  showUserProfile();
+  document.getElementById("onboard").classList.remove("show");
+  updateMatches();
+  toast("Your profile is ready. Matches personalised!");
+}
+
+function showUserProfile() {
+  document.getElementById("profileName").textContent = demoUser.name + ", " + demoUser.age;
+  document.getElementById("profileMeta").textContent = demoUser.college + " · " + demoUser.city + " · Looking for a roommate";
+  document.getElementById("headerCity").innerHTML = "⌖ &nbsp; " + demoUser.city + ", India";
+  document.getElementById("prefRoutine").textContent = demoUser.routine;
+  document.getElementById("prefClean").textContent = demoUser.clean;
+  document.getElementById("prefBudget").textContent = "Up to ₹" + demoUser.budget.toLocaleString("en-IN");
+  document.getElementById("prefFood").textContent = demoUser.food;
+  document.getElementById("prefSocial").textContent = demoUser.social;
+  document.getElementById("prefSleep").textContent = demoUser.sleep;
+}
+
+function resetSurvey() {
+  document.getElementById("sname").value = "";
+  document.getElementById("sage").value = "19";
+  validateAgeField();
+  document.getElementById("scollege").value = "";
+  document.getElementById("scity").value = "Bengaluru";
+  document.getElementById("sbudget").value = "8000";
+  document.getElementById("sroutine").value = "Early bird";
+  document.getElementById("ssleep").value = "Regular (10:30 PM–12 AM)";
+  document.getElementById("sclean").value = "Organised";
+  document.getElementById("sfood").value = "Vegetarian";
+  document.getElementById("ssocial").value = "Balanced / occasional guests";
+}
+
+function resetSavedProfile() {
+  if (!confirm("Reset your Nivaasa profile? Your saved profile details will be cleared and the onboarding form will reopen.")) return;
+  try { localStorage.removeItem("nivaasaDemoProfile"); } catch (e) {}
+  demoUser = null;
+  resetSurvey();
+  document.getElementById("onboard").classList.add("show");
+  toast("Profile reset. Please create your profile again.");
+}
+
+function loadDemoProfile() {
+  let savedProfile = null;
+  try { savedProfile = JSON.parse(localStorage.getItem("nivaasaDemoProfile") || "null"); } catch (e) {}
+  if (savedProfile) {
+    demoUser = savedProfile;
+    document.getElementById("sname").value = savedProfile.name;
+    document.getElementById("sage").value = savedProfile.age;
+    document.getElementById("scity").value = savedProfile.city;
+    document.getElementById("scollege").value = savedProfile.college;
+    document.getElementById("sbudget").value = String(savedProfile.budget);
+    document.getElementById("sroutine").value = savedProfile.routine;
+    document.getElementById("ssleep").value = savedProfile.sleep;
+    document.getElementById("sclean").value = savedProfile.clean;
+    document.getElementById("sfood").value = savedProfile.food;
+    document.getElementById("ssocial").value = savedProfile.social;
+    showUserProfile();
+    updateMatches();
+  } else {
+    document.getElementById("onboard").classList.add("show");
+  }
+}
+
+function renderFeature() {
+  let p = people[current];
+  document.getElementById("feature").innerHTML = `
+    <div class="photo">
+      <img src="${image(p.photo, 1000)}" alt="${p.name}">
+      <div class="photo-top">
+        <span class="pill">✦ ${p.score}% compatible</span>
+        <span class="pill orange">OPEN TO ROOMMATES</span>
+      </div>
+      <div class="photo-bottom">
+        <h2>${p.name}, ${p.age}</h2>
+        <p>${p.college} · ${p.course}</p>
+      </div>
+    </div>
+    <div class="details">
+      <div class="chips">${p.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
+      <p class="bio">${p.bio}</p>
+      <div class="detail-bottom">
+        <div>
+          <div class="budget-label">MONTHLY ROOMMATE BUDGET</div>
+          <div class="budget">₹${p.budget.toLocaleString("en-IN")}</div>
+        </div>
+        <button class="btn outline" onclick="profileModal(${current})">Full profile ↗</button>
+      </div>
+    </div>`;
+  document.getElementById("score").textContent = p.score + "%";
+  document.getElementById("factors").innerHTML = p.why.map(([n, v]) => `
+    <div class="factor">
+      <div class="factorline"><span>${n}</span><b>${v}%</b></div>
+      <div class="track"><i style="width:${v}%"></i></div>
+    </div>`).join("");
+}
+
+function next(dir) {
+  current = (current + 1 + people.length) % people.length;
+  renderFeature();
+}
+
+function likeCurrent() {
+  if (!liked.includes(current)) liked.push(current);
+  renderLiked();
+  toast("Interest recorded · demo only");
+  next(1);
+}
+
+function saveCurrent() {
+  if (!saved.includes(current)) saved.push(current);
+  toast("Profile saved to your shortlist");
+  renderProfiles();
+  next(1);
+}
+
+function personCard(p, i) {
+  return `
+    <article class="person">
+      <div class="person-img">
+        <img src="${image(p.photo, 600)}" alt="${p.name}">
+        <span class="pill">${p.score}% match</span>
+      </div>
+      <div class="person-body">
+        <h3>${p.name}, ${p.age}</h3>
+        <div class="meta">${p.college}<br>${p.course}</div>
+        <div class="chips">${p.tags.slice(0, 3).map(t => `<span class="chip">${t}</span>`).join("")}</div>
+        <div class="person-foot"><span>Budget</span><b>₹${p.budget.toLocaleString("en-IN")}</b></div>
+        <div class="person-actions">
+          <button onclick="savePerson(${i})">${saved.includes(i) ? "★ Saved" : "☆ Save"}</button>
+          <button class="primary" onclick="profileModal(${i})">View profile</button>
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderProfiles() {
+  let q = (document.getElementById("search")?.value || "").toLowerCase();
+  let b = +(document.getElementById("budget")?.value || 0);
+  let list = people.map((p, i) => ({...p, i})).filter(p =>
+    (!q || `${p.name} ${p.college}`.toLowerCase().includes(q)) &&
+    (!b || p.budget <= b) &&
+    (tag === "All" || p.tags.some(t => t.toLowerCase().includes(tag.toLowerCase())))
+  );
+  document.getElementById("profiles").innerHTML = list.length
+    ? list.map(p => personCard(p, p.i)).join("")
+    : `<div class="empty">No profiles found. Try a different filter.</div>`;
+}
+
+function setTag(t, el) {
+  tag = t;
+  document.querySelectorAll(".filter").forEach(x => x.classList.remove("on"));
+  el.classList.add("on");
+  renderProfiles();
+}
+
+function savePerson(i) {
+  if (saved.includes(i)) saved = saved.filter(x => x !== i);
+  else saved.push(i);
+  renderProfiles();
+  toast(saved.includes(i) ? "Profile saved" : "Removed from saved");
+}
+
+function profileModal(i) {
+  let p = people[i];
+  document.getElementById("modal").innerHTML = `
+    <button class="close" onclick="closeModal()">×</button>
+    <img src="${image(p.photo, 900)}" alt="${p.name}" style="width:100%;height:260px;object-fit:cover;object-position:center top;border-radius:13px">
+    <div class="eyebrow" style="margin-top:15px">ROOMSYNC · ${p.score}% COMPATIBILITY</div>
+    <h2 style="font:500 27px Georgia,serif;color:var(--g);margin:7px 0">${p.name}, ${p.age}</h2>
+    <div class="meta">${p.college} · ${p.course}</div>
+    <p class="sub">${p.bio}</p>
+    <div class="chips">${p.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
+    <div class="panel" style="padding:13px">
+      <b style="font-size:12px;color:var(--g)">Lifestyle details</b>
+      <p class="meta" style="line-height:2">Routine: ${p.routine}<br>Sleep: ${p.sleep}<br>Food: ${p.food}<br>Cleanliness: ${p.clean}<br>Social: ${p.social}<br>Budget: ₹${p.budget.toLocaleString("en-IN")}/month</p>
+    </div>
+    <p class="panel-note">Fictional sample profile. Not identity verified.</p>
+    <button class="btn" style="width:100%;margin-top:14px" onclick="modalLike(${i})">♡ Express interest</button>`;
+  document.getElementById("modalbg").classList.add("show");
+}
+
+function modalLike(i) {
+  if (!liked.includes(i)) liked.push(i);
+  closeModal();
+  renderLiked();
+  toast("Interest recorded · demo only");
+}
+
+function closeModal() {
+  document.getElementById("modalbg").classList.remove("show");
+}
+
+function propertyCard(h, i) {
+  return `
+    <article class="property">
+      <img src="${image(h.photo, 700)}" alt="${h.name}">
+      <div class="property-body">
+        <h3>${h.name}</h3>
+        <div class="meta">⌖ ${h.area}, Bengaluru · ${h.sharing}</div>
+        <div class="chips">${h.features.map(x => `<span class="chip">${x}</span>`).join("")}</div>
+        <div class="property-price">₹${h.rent.toLocaleString("en-IN")} <small>/ person / month</small></div>
+        <span class="property-note">Demo listing · Unverified</span>
+        <button class="link" style="float:right;margin-top:10px" onclick="homeModal(${i})">Details ↗</button>
+      </div>
+    </article>`;
+}
+
+function homeModal(i) {
+  let h = homes[i];
+  document.getElementById("modal").innerHTML = `
+    <button class="close" onclick="closeModal()">×</button>
+    <img src="${image(h.photo, 900)}" alt="${h.name}" style="width:100%;height:220px;object-fit:cover;border-radius:13px">
+    <h2 style="font:500 26px Georgia,serif;color:var(--g)">${h.name}</h2>
+    <p class="meta">${h.area}, Bengaluru · ${h.sharing}</p>
+    <div class="budget">₹${h.rent.toLocaleString("en-IN")} / person / month</div>
+    <p class="meta">Deposit estimate: ₹${h.deposit.toLocaleString("en-IN")}</p>
+    <div class="chips">${h.features.map(x => `<span class="chip">${x}</span>`).join("")}</div>
+    <p class="sub">Fictional demonstration listing. Property existence, owner identity and availability have not been checked.</p>
+    <button class="btn" style="width:100%" onclick="toast('Enquiry is a demo interaction')">Enquire about this home</button>`;
+  document.getElementById("modalbg").classList.add("show");
+}
+
+function renderHomes() {
+  document.getElementById("properties").innerHTML = homes.map(propertyCard).join("");
+}
+
+function renderLiked() {
+  document.getElementById("liked").innerHTML = liked.length
+    ? liked.map(i => `
+      <div class="matchrow">
+        <img src="${image(people[i].photo, 200)}" alt="${people[i].name}">
+        <div>
+          <strong>${people[i].name}</strong>
+          <p>${people[i].college}</p>
+          <span class="chip">${people[i].score}% compatible</span>
+        </div>
+      </div>`).join("")
+    : `<div class="empty" style="grid-column:1/-1">No interests yet. Like a profile to add them here.</div>`;
+}
+
+function toast(s) {
+  let t = document.getElementById("toast");
+  t.textContent = s;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2100);
+}
+
+function go(id) {
+  document.querySelectorAll(".page").forEach(x => x.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("[data-go]").forEach(x => x.classList.toggle("active", x.dataset.go === id));
+  window.scrollTo({top: 0, behavior: "smooth"});
+  if (id === "connections") renderLiked();
+}
+
+document.querySelectorAll("[data-go]").forEach(x => x.onclick = () => go(x.dataset.go));
+renderFeature();
+renderProfiles();
+renderHomes();
+renderLiked();
+document.getElementById("groupcards").innerHTML = people.slice(0, 3).map(personCard).join("");
+loadDemoProfile();
+</script>
+</body>
+</html>
