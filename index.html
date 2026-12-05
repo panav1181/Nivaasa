@@ -22,7 +22,6 @@
 .mini-avatar{width:35px;height:35px;border-radius:50%;object-fit:cover;object-position:center 15%;cursor:pointer;background:#dce4d9}
 .shell{max-width:1120px;margin:auto;padding:27px 22px 100px}.page{display:none}.page.active{display:block}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:850;color:#859080}.head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:8px 0 20px}.head h1{font:500 39px/1.08 Georgia,serif;color:var(--g);letter-spacing:-1px;margin:8px 0}.sub{color:var(--muted);font-size:13px;line-height:1.55}.demo{font-size:10px;font-weight:850;letter-spacing:.8px;padding:8px 11px;border-radius:20px;background:#f4e8de;color:#9b613e;white-space:nowrap}.intro{background:var(--g);color:white;border-radius:21px;padding:22px 25px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}.intro h2{font:500 26px Georgia,serif;margin:6px 0}.intro p{font-size:12px;color:#d5e0d5;line-height:1.6;margin:0;max-width:520px}.intro .eyebrow{color:#bbcfbd}.btn{border:0;border-radius:30px;padding:12px 17px;background:var(--g);color:white;font-size:12px;font-weight:800}.btn.light{background:var(--iv);color:var(--g)}.btn.outline{background:white;border:1px solid var(--line);color:var(--g)}.section{display:flex;align-items:center;justify-content:space-between;margin:24px 0 13px}.section h2{font:500 23px Georgia,serif;color:var(--g);margin:0}.link{border:0;background:none;color:var(--g2);font-size:12px;font-weight:800}
 
-/* Desktop side-by-side feature card so portrait photos are never cropped to wide landscape */
 .match-stage{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}
 .feature{background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:310px 1fr;min-height:420px}
 .photo{height:100%;min-height:420px;position:relative;background:#dce4d9}
@@ -82,7 +81,7 @@
   <button data-go="profile">Profile</button>
  </nav>
  <div class="topright">
-  <div class="city" id="headerCity">⌖ &nbsp; Bengaluru, India</div>
+  <div class="city" id="headerCity">⌖ &nbsp; Guwahati, India</div>
   <img class="mini-avatar" alt="You" onclick="go('profile')" src="images/you.jpg">
  </div>
 </header>
@@ -93,11 +92,11 @@
  <div class="intro"><div><div class="eyebrow">PEOPLE FIRST. ALWAYS.</div><h2>Meet your future flatmate.</h2><p>Discover students who share your budget, habits and idea of a good home. Connect first. Find a place together later.</p></div><button class="btn light" onclick="document.getElementById('allprofiles').scrollIntoView({behavior:'smooth'})">Browse everyone ↓</button></div>
  <div class="match-stage">
   <div><div class="feature" id="feature"></div><div class="actions"><button class="round" title="Pass" onclick="next(-1)">×</button><button class="round save" title="Save profile" onclick="saveCurrent()">☆</button><button class="round like" title="Like" onclick="likeCurrent()">♡</button></div><div class="explain">PASS &nbsp; · &nbsp; SAVE &nbsp; · &nbsp; EXPRESS INTEREST</div></div>
-  <aside><div class="panel"><div class="eyebrow">ROOMSYNC ANALYSIS</div><h3>Why you click.</h3><div class="score"><div class="score-num" id="score">96%</div><div><b style="color:var(--g);font-size:12px">Compatibility score</b><small>Based on your preferences</small></div></div><div id="factors"></div><div class="panel-note">Illustrative compatibility score. In a live product, users choose their preferences and the score is calculated from those answers.</div></div><div class="side-stat"><div><b id="count">8</b><span>Profiles nearby</span></div><div><b>₹8.2k</b><span>Typical budget</span></div></div><div class="panel" style="margin-top:12px"><h3>Made for moving.</h3><p class="sub" style="font-size:11px">Planning to relocate? Connect with people in your destination city before you arrive.</p><button class="btn" style="width:100%" onclick="go('profile')">Set my preferences</button></div></aside>
+  <aside><div class="panel"><div class="eyebrow">ROOMSYNC ANALYSIS</div><h3>Why you click.</h3><div class="score"><div class="score-num" id="score">96%</div><div><b style="color:var(--g);font-size:12px">Compatibility score</b><small>Based on your preferences</small></div></div><div id="factors"></div><div class="panel-note">Illustrative compatibility score. In a live product, users choose their preferences and the score is calculated from those answers.</div></div><div class="side-stat"><div><b id="count">8</b><span>Profiles nearby</span></div><div><b>₹7.8k</b><span>Typical budget</span></div></div><div class="panel" style="margin-top:12px"><h3>Made for moving.</h3><p class="sub" style="font-size:11px">Planning to relocate? Connect with people in your destination city before you arrive.</p><button class="btn" style="width:100%" onclick="go('profile')">Set my preferences</button></div></aside>
  </div>
- <div class="section" id="allprofiles"><h2>More people to meet</h2><span class="demo">SAMPLE STUDENTS</span></div>
- <div class="searchrow"><input id="search" placeholder="Search students, colleges..." oninput="renderProfiles()"><select id="budget" onchange="renderProfiles()"><option value="">Any budget</option><option value="8000">Up to ₹8,000</option><option value="10000">Up to ₹10,000</option><option value="12000">Up to ₹12,000</option></select></div>
- <div class="filters"><button class="filter on" onclick="setTag('All',this)">All</button><button class="filter" onclick="setTag('Early riser',this)">Early risers</button><button class="filter" onclick="setTag('Non-smoker',this)">Non-smokers</button><button class="filter" onclick="setTag('Quiet',this)">Quiet living</button><button class="filter" onclick="setTag('Fitness',this)">Fitness</button><button class="filter" onclick="setTag('Vegetarian',this)">Vegetarian</button></div>
+ <div class="section" id="allprofiles"><h2>More people to meet</h2><span class="demo">SURVEY & SAMPLE PROFILES</span></div>
+ <div class="searchrow"><input id="search" placeholder="Search students, institutions, localities..." oninput="renderProfiles()"><select id="budget" onchange="renderProfiles()"><option value="">Any budget</option><option value="5000">Up to ₹5,000</option><option value="8000">Up to ₹8,000</option><option value="12000">Up to ₹12,000</option><option value="15000">Up to ₹15,000</option></select></div>
+ <div class="filters"><button class="filter on" onclick="setTag('All',this)">All</button><button class="filter" onclick="setTag('Early bird',this)">Early risers</button><button class="filter" onclick="setTag('Non-smoker',this)">Non-smokers</button><button class="filter" onclick="setTag('Quiet',this)">Quiet living</button><button class="filter" onclick="setTag('Social',this)">Social & lively</button><button class="filter" onclick="setTag('Vegetarian',this)">Vegetarian</button></div>
  <div class="profile-grid" id="profiles"></div>
 </section>
 
@@ -128,16 +127,16 @@
 <section class="page" id="profile">
  <div class="eyebrow">YOUR ACCOUNT</div>
  <div class="head"><div><h1>Your profile.</h1><div class="sub">Show future roommates what living with you might look like.</div></div><span class="demo">SAMPLE PROFILE</span></div>
- <div class="profile-hero"><img alt="You" src="images/you.jpg"><div><h2><span id="profileName">Ananya Kapoor, 19</span></h2><div class="meta" id="profileMeta">Design student · Bengaluru · Moving in July</div><div class="demo" style="display:inline-block;margin-top:8px">DEMO · NOT VERIFIED</div></div></div>
+ <div class="profile-hero"><img alt="You" src="images/you.jpg"><div><h2><span id="profileName">Ananya Kapoor, 19</span></h2><div class="meta" id="profileMeta">Cotton University · Guwahati · Looking for a roommate</div><div class="demo" style="display:inline-block;margin-top:8px">DEMO · NOT VERIFIED</div></div></div>
  <div style="display:flex;justify-content:flex-end;margin:12px 0 18px"><button class="btn outline" onclick="resetSavedProfile()">↻ Reset profile & start again</button></div>
  <div class="section"><h2>Your living preferences</h2><button class="link" onclick="document.getElementById('onboard').classList.add('show')">Edit preferences</button></div>
  <div class="pref-grid">
-  <div class="pref">☼<b>Daily routine</b><span id="prefRoutine">Early bird · Study-focused</span></div>
-  <div class="pref">⌂<b>Home environment</b><span id="prefClean">Clean · Calm · Friendly</span></div>
-  <div class="pref">₹<b>Monthly budget</b><span id="prefBudget">₹7,000 – ₹9,000</span></div>
-  <div class="pref">♧<b>Food preference</b><span id="prefFood">Vegetarian</span></div>
-  <div class="pref">♫<b>Social lifestyle</b><span id="prefSocial">Occasional guests · Music</span></div>
-  <div class="pref">◷<b>Sleep schedule</b><span id="prefSleep">10:30 PM – 6:30 AM</span></div>
+  <div class="pref">☼<b>Daily routine</b><span id="prefRoutine">Balanced</span></div>
+  <div class="pref">⌂<b>Home environment</b><span id="prefClean">Organised</span></div>
+  <div class="pref">₹<b>Monthly budget</b><span id="prefBudget">Up to ₹8,000</span></div>
+  <div class="pref">♧<b>Food preference</b><span id="prefFood">No preference</span></div>
+  <div class="pref">♫<b>Social lifestyle</b><span id="prefSocial">Balanced / occasional guests</span></div>
+  <div class="pref">◷<b>Sleep schedule</b><span id="prefSleep">Regular (10:30 PM–12 AM)</span></div>
  </div>
  <div class="section"><h2>SafeConnect</h2></div>
  <div class="panel"><h3>Trust, at every step.</h3><p class="sub">A future version can support identity checks, reporting, blocking and profile visibility controls. This demo does not verify identities or listings.</p></div>
@@ -156,21 +155,21 @@
  <div class="brand" style="font-size:20px"><div class="mark">⌂</div>nivaasa.</div>
  <div class="eyebrow" style="margin-top:20px">LET'S FIND YOUR PEOPLE</div>
  <h2>Create your student profile.</h2>
- <p>Tell us about your lifestyle. We'll use your answers to rank the sample roommate profiles by compatibility. Your demo profile is saved in this browser.</p>
+ <p>Tell us about your lifestyle. We'll use your answers to rank the roommate profiles by compatibility. Your demo profile is saved in this browser.</p>
  <div class="survey-grid">
   <div class="field"><label for="sname">Your name</label><input id="sname" value="Ananya Kapoor" placeholder="Your name"></div>
   <div class="field"><label for="sage">Age (18+)</label><input id="sage" type="number" min="18" max="35" step="1" value="19" required oninput="validateAgeField()" onblur="validateAgeField()"><span id="ageError" style="display:none;color:#b45e43;font-size:10px">You must be at least 18 to create a profile.</span></div>
-  <div class="field"><label for="scity">Moving to</label><select id="scity"><option>Bengaluru</option><option>Delhi</option><option>Mumbai</option><option>Pune</option><option>Guwahati</option><option>Hyderabad</option><option>Chennai</option></select></div>
-  <div class="field"><label for="scollege">College / university</label><input id="scollege" value="Christ University" placeholder="Your college"></div>
-  <div class="field"><label for="sbudget">Monthly room budget</label><select id="sbudget"><option value="6000">Under ₹6,000</option><option value="8000" selected>₹6,000–₹8,000</option><option value="10000">₹8,000–₹10,000</option><option value="12000">₹10,000–₹12,000</option><option value="15000">₹12,000+</option></select></div>
-  <div class="field"><label for="sroutine">Daily routine</label><select id="sroutine"><option>Early bird</option><option>Balanced</option><option>Night owl</option></select></div>
+  <div class="field"><label for="scity">Moving to</label><select id="scity"><option selected>Guwahati</option><option>Bengaluru</option><option>Delhi</option><option>Mumbai</option><option>Pune</option><option>Hyderabad</option><option>Chennai</option></select></div>
+  <div class="field"><label for="scollege">College / institution</label><input id="scollege" value="Cotton University" placeholder="Your college or school"></div>
+  <div class="field"><label for="sbudget">Monthly room budget</label><select id="sbudget"><option value="3000">Below ₹3,000</option><option value="5000">₹3,000–₹5,000</option><option value="8000" selected>₹5,000–₹8,000</option><option value="10000">₹8,000–₹10,000</option><option value="12000">₹10,000–₹12,000</option><option value="15000">₹12,000–₹15,000</option></select></div>
+  <div class="field"><label for="sroutine">Daily routine</label><select id="sroutine"><option>Early bird</option><option selected>Balanced</option><option>Night owl</option></select></div>
   <div class="field"><label for="ssleep">Sleep schedule</label><select id="ssleep"><option>Early (before 10:30 PM)</option><option selected>Regular (10:30 PM–12 AM)</option><option>Late (after midnight)</option></select></div>
   <div class="field"><label for="sclean">Cleanliness preference</label><select id="sclean"><option>Very tidy</option><option selected>Organised</option><option>Relaxed</option></select></div>
-  <div class="field"><label for="sfood">Food preference</label><select id="sfood"><option>Vegetarian</option><option>Eggetarian</option><option>Non-vegetarian</option><option>No preference</option></select></div>
+  <div class="field"><label for="sfood">Food preference</label><select id="sfood"><option>Vegetarian</option><option>Eggetarian</option><option>Non-vegetarian</option><option selected>No preference</option></select></div>
   <div class="field"><label for="ssocial">Home atmosphere</label><select id="ssocial"><option>Quiet home</option><option selected>Balanced / occasional guests</option><option>Social and lively</option></select></div>
  </div>
  <div class="survey-actions"><button class="btn outline" onclick="resetSurvey()">Reset</button><button class="btn" onclick="createDemoProfile()">Create profile & find matches →</button></div>
- <div class="survey-hint">Fictional sample profiles. Scores are illustrative and calculated from the preferences entered above.</div>
+ <div class="survey-hint">Includes consented survey profiles from Guwahati students alongside sample profiles. Scores are calculated from your preferences above.</div>
 </div></div>
 
 <div class="modalbg" id="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
@@ -178,23 +177,151 @@
 
 <script>
 const people = [
-  {name:"Aarav Mehta",age:20,college:"Christ University",course:"BBA · 2nd year",budget:8500,score:96,photo:"images/aarav.jpg",tags:["Early riser","Non-smoker","Neat & organised","Football"],bio:"Business student who enjoys football, weekend café hopping and a clean, peaceful home. Usually up early and likes to keep shared spaces organised.",routine:"Early bird",sleep:"10:30 PM – 6:30 AM",food:"Vegetarian",clean:"Very tidy",social:"Occasional guests",why:[["Budget alignment",98],["Daily routine",95],["Cleanliness",96],["Food habits",100]]},
-  {name:"Riya Sharma",age:19,college:"Mount Carmel College",course:"Design · 1st year",budget:9500,score:94,photo:"images/riya.jpg",tags:["Creative","Non-smoker","Social","Music"],bio:"Design student, amateur photographer and music lover. I enjoy meeting new people but also value my quiet time.",routine:"Night owl",sleep:"12:30 AM – 8:00 AM",food:"Eggetarian",clean:"Organised",social:"Friendly & social",why:[["Budget alignment",92],["Daily routine",89],["Cleanliness",96],["Food habits",99]]},
-  {name:"Kabir Das",age:21,college:"RV College of Engineering",course:"Engineering · 3rd year",budget:7500,score:91,photo:"images/kabir.jpg",tags:["Fitness","Non-smoker","Balanced routine","Gaming"],bio:"Engineering student who likes fitness, gaming and trying new food spots. Pretty balanced routine and easygoing at home.",routine:"Balanced",sleep:"11:30 PM – 7:00 AM",food:"Non-vegetarian",clean:"Moderately tidy",social:"Occasional guests",why:[["Budget alignment",96],["Daily routine",91],["Cleanliness",87],["Food habits",90]]},
-  {name:"Meera Nair",age:20,college:"PES University",course:"Psychology · 2nd year",budget:9000,score:89,photo:"images/meera.jpg",tags:["Quiet","Vegetarian","Early riser","Reader"],bio:"Psychology student and bookworm. I love slow mornings, plants and a calm home environment.",routine:"Early bird",sleep:"10:00 PM – 6:00 AM",food:"Vegetarian",clean:"Very tidy",social:"Quiet home",why:[["Budget alignment",91],["Daily routine",98],["Cleanliness",97],["Food habits",100]]},
-  {name:"Dev Malhotra",age:21,college:"Christ University",course:"Economics · 3rd year",budget:10500,score:87,photo:"images/dev.jpg",tags:["Social","Non-smoker","Cooking","Balanced"],bio:"Economics student who enjoys cooking, cricket and meeting people. I like a home that's friendly but not chaotic.",routine:"Balanced",sleep:"11:00 PM – 7:00 AM",food:"Non-vegetarian",clean:"Organised",social:"Social",why:[["Budget alignment",83],["Daily routine",92],["Cleanliness",90],["Food habits",85]]},
-  {name:"Ishita Roy",age:19,college:"Jain University",course:"Media Studies · 1st year",budget:8000,score:85,photo:"images/ishita.jpg",tags:["Creative","Quiet","Non-smoker","Yoga"],bio:"Media student who enjoys yoga, films and discovering independent cafés. I appreciate a tidy, calm space.",routine:"Balanced",sleep:"11:00 PM – 7:00 AM",food:"Vegetarian",clean:"Organised",social:"Quiet home",why:[["Budget alignment",94],["Daily routine",88],["Cleanliness",91],["Food habits",100]]},
-  {name:"Jacqueline Fernandes",age:20,college:"St. Joseph's University",course:"Psychology · 2nd year",budget:11000,score:82,photo:"images/jacqueline.jpg",tags:["Night owl","Social","Non-vegetarian","Music"],bio:"Psychology student who loves live music, late-night conversations and hosting friends occasionally. I'm relaxed about routines and prefer a lively, welcoming home.",routine:"Night owl",sleep:"1:00 AM – 9:00 AM",food:"Non-vegetarian",clean:"Relaxed",social:"Friendly & social",why:[["Budget alignment",82],["Daily routine",92],["Cleanliness",55],["Food habits",55]]},
-  {name:"Siddharth Malhotra",age:22,college:"PES University",course:"Computer Science · 4th year",budget:7000,score:78,photo:"images/siddharth.jpg",tags:["Early bird","Quiet","Vegetarian","Study-focused"],bio:"Final-year computer science student preparing for placements. I follow a structured routine, prefer a quiet home and like shared spaces to stay very clean.",routine:"Early bird",sleep:"10:00 PM – 6:00 AM",food:"Vegetarian",clean:"Very tidy",social:"Quiet home",why:[["Budget alignment",88],["Daily routine",95],["Cleanliness",96],["Food habits",100]]}
+  {
+    name: "Kalpa Jyoti Baruah",
+    age: 18,
+    college: "Swadeshi Senior Secondary School",
+    course: "Class 11 · Narengi, Guwahati",
+    budget: 8000,
+    score: 95,
+    photo: "images/kalpa.jpg",
+    tags: ["Ambivert", "Cooking together", "Lively", "Pet-friendly"],
+    bio: "Anytime up for conversations and cooking together. Looking for an honest, loyal roommate in Narengi who enjoys spending time together and prefers taking turns with chores.",
+    routine: "Balanced",
+    sleep: "Flexible schedule",
+    food: "Non-vegetarian",
+    clean: "Organised",
+    social: "Social and lively",
+    why: [["Budget alignment", 96], ["Daily routine", 94], ["Cleanliness", 95], ["Food habits", 95]]
+  },
+  {
+    name: "Dinangkit Kalita",
+    age: 20,
+    college: "JB Law College",
+    course: "UG 2nd Year · Santipur, Guwahati",
+    budget: 13500,
+    score: 93,
+    photo: "images/dinangkit.jpg",
+    tags: ["Non-smoker", "Lively", "Social", "Pet-friendly"],
+    bio: "2nd year law student in Santipur looking to share a flat. Strictly no smoking or drinking—looking for someone whose vibe matches and who enjoys a lively, friendly apartment.",
+    routine: "Night owl",
+    sleep: "12:00 AM – 5:30 AM",
+    food: "Non-vegetarian",
+    clean: "Organised",
+    social: "Social and lively",
+    why: [["Budget alignment", 90], ["Daily routine", 92], ["Cleanliness", 96], ["Food habits", 95]]
+  },
+  {
+    name: "Ayushi Rajkhowa",
+    age: 18,
+    college: "Shrimanta Shankar Academy",
+    course: "Class 12 · Zoo Road, Guwahati",
+    budget: 3000,
+    score: 91,
+    photo: "images/ayushi.jpg",
+    tags: ["Ambivert", "Music", "Quiet study", "Organised"],
+    bio: "Student around Zoo Road looking for a clean, organised shared flat. Enjoys music and occasional friends visiting, while keeping study time strictly quiet.",
+    routine: "Night owl",
+    sleep: "1:00 AM – 9:00 AM",
+    food: "Non-vegetarian",
+    clean: "Organised",
+    social: "Balanced / occasional guests",
+    why: [["Budget alignment", 88], ["Daily routine", 90], ["Cleanliness", 96], ["Food habits", 92]]
+  },
+  {
+    name: "Yashneil Talukdar",
+    age: 18,
+    college: "Don Bosco",
+    course: "Class 11 · Birubari, Guwahati",
+    budget: 13500,
+    score: 89,
+    photo: "images/yashneil.jpg",
+    tags: ["Extrovert", "Social", "Cooking together", "Music"],
+    bio: "Extroverted, easygoing student in Birubari looking to share a flat. Loves cooking together, music, and a socially active home with someone good-natured and chill.",
+    routine: "Balanced",
+    sleep: "11:00 PM – 8:00 AM",
+    food: "Non-vegetarian",
+    clean: "Relaxed",
+    social: "Social and lively",
+    why: [["Budget alignment", 87], ["Daily routine", 92], ["Cleanliness", 84], ["Food habits", 94]]
+  },
+  {
+    name: "Dev Malhotra",
+    age: 21,
+    college: "Cotton University",
+    course: "Economics · 3rd year · Panbazar",
+    budget: 9500,
+    score: 87,
+    photo: "images/dev.jpg",
+    tags: ["Social", "Non-smoker", "Cooking", "Balanced"],
+    bio: "Economics student who enjoys cooking, cricket and meeting people. I like a home that's friendly and organised without being chaotic.",
+    routine: "Balanced",
+    sleep: "11:00 PM – 7:00 AM",
+    food: "Non-vegetarian",
+    clean: "Organised",
+    social: "Balanced / occasional guests",
+    why: [["Budget alignment", 91], ["Daily routine", 92], ["Cleanliness", 90], ["Food habits", 85]]
+  },
+  {
+    name: "Ishita Roy",
+    age: 19,
+    college: "Royal Global University",
+    course: "Media Studies · 1st year · Betkuchi",
+    budget: 8000,
+    score: 85,
+    photo: "images/ishita.jpg",
+    tags: ["Creative", "Quiet", "Non-smoker", "Vegetarian"],
+    bio: "Media student who enjoys yoga, films and discovering local cafés. I appreciate a tidy, calm space and respectful boundaries.",
+    routine: "Balanced",
+    sleep: "11:00 PM – 7:00 AM",
+    food: "Vegetarian",
+    clean: "Organised",
+    social: "Quiet home",
+    why: [["Budget alignment", 94], ["Daily routine", 88], ["Cleanliness", 91], ["Food habits", 100]]
+  },
+  {
+    name: "Jacqueline Fernandes",
+    age: 20,
+    college: "Gauhati University",
+    course: "Psychology · 2nd year · Jalukbari",
+    budget: 10000,
+    score: 82,
+    photo: "images/jacqueline.jpg",
+    tags: ["Night owl", "Social", "Non-vegetarian", "Music"],
+    bio: "Psychology student who loves live music, late-night conversations and hosting friends occasionally. Relaxed about routines and prefers a welcoming home.",
+    routine: "Night owl",
+    sleep: "1:00 AM – 9:00 AM",
+    food: "Non-vegetarian",
+    clean: "Relaxed",
+    social: "Social and lively",
+    why: [["Budget alignment", 85], ["Daily routine", 90], ["Cleanliness", 75], ["Food habits", 85]]
+  },
+  {
+    name: "Siddharth Malhotra",
+    age: 22,
+    college: "IIT Guwahati",
+    course: "Computer Science · 4th year · North Guwahati",
+    budget: 7000,
+    score: 79,
+    photo: "images/siddharth.jpg",
+    tags: ["Early bird", "Quiet", "Vegetarian", "Non-smoker"],
+    bio: "Final-year computer science student preparing for placements. I follow a structured early routine, prefer a quiet home and keep shared spaces very clean.",
+    routine: "Early bird",
+    sleep: "10:00 PM – 6:00 AM",
+    food: "Vegetarian",
+    clean: "Very tidy",
+    social: "Quiet home",
+    why: [["Budget alignment", 88], ["Daily routine", 82], ["Cleanliness", 96], ["Food habits", 90]]
+  }
 ];
 
 const homes = [
-  {name:"The Fern House",area:"Koramangala",rent:8200,deposit:16000,sharing:"2 sharing",photo:"images/home-fern.jpg",features:["Wi-Fi","Washing machine","Study desk"]},
-  {name:"Olive Co-Living",area:"HSR Layout",rent:7500,deposit:15000,sharing:"3 sharing",photo:"images/home-olive.jpg",features:["Meals available","Housekeeping","Balcony"]},
-  {name:"The Study Loft",area:"Indiranagar",rent:9800,deposit:20000,sharing:"2 sharing",photo:"images/home-loft.jpg",features:["Study lounge","Metro nearby","Wi-Fi"]},
-  {name:"Maple Residency",area:"BTM Layout",rent:6800,deposit:12000,sharing:"3 sharing",photo:"images/home-maple.jpg",features:["Kitchen","Laundry","Security"]},
-  {name:"The Canopy",area:"Jayanagar",rent:8900,deposit:18000,sharing:"2 sharing",photo:"images/home-canopy.jpg",features:["Furnished","Balcony","Power backup"]},
-  {name:"Cedar Student Homes",area:"Marathahalli",rent:7200,deposit:14000,sharing:"3 sharing",photo:"images/home-cedar.jpg",features:["Wi-Fi","Common lounge","Laundry"]}
+  {name:"The Fern House",area:"Zoo Road, Guwahati",rent:7500,deposit:15000,sharing:"2 sharing",photo:"images/home-fern.jpg",features:["Wi-Fi","Washing machine","Study desk"]},
+  {name:"Brahmaputra Co-Living",area:"Narengi, Guwahati",rent:6500,deposit:13000,sharing:"3 sharing",photo:"images/home-olive.jpg",features:["Meals available","Housekeeping","Balcony"]},
+  {name:"The Study Loft",area:"Panbazar, Guwahati",rent:8800,deposit:17000,sharing:"2 sharing",photo:"images/home-loft.jpg",features:["Study lounge","Walkable to colleges","Wi-Fi"]},
+  {name:"Maple Residency",area:"Beltola, Guwahati",rent:6800,deposit:12000,sharing:"3 sharing",photo:"images/home-maple.jpg",features:["Kitchen","Laundry","Security"]},
+  {name:"The Canopy",area:"Chandmari, Guwahati",rent:8200,deposit:16000,sharing:"2 sharing",photo:"images/home-canopy.jpg",features:["Furnished","Balcony","Power backup"]},
+  {name:"Cedar Student Homes",area:"Six Mile, Guwahati",rent:7200,deposit:14000,sharing:"3 sharing",photo:"images/home-cedar.jpg",features:["Wi-Fi","Common lounge","Laundry"]}
 ];
 
 let current = 0, liked = [], saved = [], tag = "All", demoUser = null;
@@ -211,14 +338,14 @@ document.addEventListener("error", function(e) {
 
 function compatibility(p) {
   if (!demoUser) return p.score;
-  const score = (match) => match ? 100 : 35;
+  const score = (match) => match ? 100 : 40;
   const budgetGap = Math.abs(p.budget - demoUser.budget);
-  const budgetScore = budgetGap <= 1000 ? 100 : budgetGap <= 2500 ? 75 : budgetGap <= 4000 ? 50 : 25;
+  const budgetScore = budgetGap <= 1500 ? 100 : budgetGap <= 3500 ? 78 : budgetGap <= 6000 ? 55 : 35;
   const routineScore = score(p.routine === demoUser.routine || p.routine === "Balanced" || demoUser.routine === "Balanced");
   const cleanScore = score(p.clean === demoUser.clean || (p.clean === "Organised" && demoUser.clean === "Very tidy") || (p.clean === "Very tidy" && demoUser.clean === "Organised"));
   const foodScore = score(demoUser.food === "No preference" || p.food === demoUser.food);
-  const socialScore = score(p.social === demoUser.social || (p.social === "Occasional guests" && demoUser.social === "Balanced / occasional guests") || (p.social === "Balanced / occasional guests" && demoUser.social === "Occasional guests"));
-  const sleepScore = score((p.routine === "Night owl" && demoUser.sleep.includes("11:30 PM")) || (p.routine === "Early bird" && demoUser.sleep.includes("10:30 PM")) || p.routine === demoUser.routine);
+  const socialScore = score(p.social === demoUser.social || p.social === "Balanced / occasional guests" || demoUser.social === "Balanced / occasional guests");
+  const sleepScore = score((p.routine === "Night owl" && !demoUser.sleep.includes("Early")) || (p.routine === "Early bird" && demoUser.sleep.includes("Early")) || p.routine === demoUser.routine || p.sleep === "Flexible schedule");
   p.why = [
     ["Budget alignment", budgetScore],
     ["Daily routine", routineScore],
@@ -234,6 +361,7 @@ function updateMatches() {
   people.forEach(p => p.score = compatibility(p));
   people.sort((a, b) => b.score - a.score);
   current = 0;
+  document.getElementById("count").textContent = people.length;
   renderFeature();
   renderProfiles();
   document.getElementById("groupcards").innerHTML = people.slice(0, 3).map(personCard).join("");
@@ -285,12 +413,12 @@ function resetSurvey() {
   document.getElementById("sage").value = "19";
   validateAgeField();
   document.getElementById("scollege").value = "";
-  document.getElementById("scity").value = "Bengaluru";
+  document.getElementById("scity").value = "Guwahati";
   document.getElementById("sbudget").value = "8000";
-  document.getElementById("sroutine").value = "Early bird";
+  document.getElementById("sroutine").value = "Balanced";
   document.getElementById("ssleep").value = "Regular (10:30 PM–12 AM)";
   document.getElementById("sclean").value = "Organised";
-  document.getElementById("sfood").value = "Vegetarian";
+  document.getElementById("sfood").value = "No preference";
   document.getElementById("ssocial").value = "Balanced / occasional guests";
 }
 
@@ -409,9 +537,9 @@ function renderProfiles() {
   let q = (document.getElementById("search")?.value || "").toLowerCase();
   let b = +(document.getElementById("budget")?.value || 0);
   let list = people.map((p, i) => ({...p, i})).filter(p =>
-    (!q || `${p.name} ${p.college}`.toLowerCase().includes(q)) &&
+    (!q || `${p.name} ${p.college} ${p.course}`.toLowerCase().includes(q)) &&
     (!b || p.budget <= b) &&
-    (tag === "All" || p.tags.some(t => t.toLowerCase().includes(tag.toLowerCase())))
+    (tag === "All" || p.tags.some(t => t.toLowerCase().includes(tag.toLowerCase())) || p.routine.toLowerCase().includes(tag.toLowerCase()))
   );
   document.getElementById("profiles").innerHTML = list.length
     ? list.map(p => personCard(p, p.i)).join("")
@@ -446,7 +574,7 @@ function profileModal(i) {
       <b style="font-size:12px;color:var(--g)">Lifestyle details</b>
       <p class="meta" style="line-height:2">Routine: ${p.routine}<br>Sleep: ${p.sleep}<br>Food: ${p.food}<br>Cleanliness: ${p.clean}<br>Social: ${p.social}<br>Budget: ₹${p.budget.toLocaleString("en-IN")}/month</p>
     </div>
-    <p class="panel-note">Fictional sample profile. Not identity verified.</p>
+    <p class="panel-note">Prototype sample profile.</p>
     <button class="btn" style="width:100%;margin-top:14px" onclick="modalLike(${i})">♡ Express interest</button>`;
   document.getElementById("modalbg").classList.add("show");
 }
@@ -468,7 +596,7 @@ function propertyCard(h, i) {
       <img src="${h.photo}" alt="${h.name}">
       <div class="property-body">
         <h3>${h.name}</h3>
-        <div class="meta">⌖ ${h.area}, Bengaluru · ${h.sharing}</div>
+        <div class="meta">⌖ ${h.area} · ${h.sharing}</div>
         <div class="chips">${h.features.map(x => `<span class="chip">${x}</span>`).join("")}</div>
         <div class="property-price">₹${h.rent.toLocaleString("en-IN")} <small>/ person / month</small></div>
         <span class="property-note">Demo listing · Unverified</span>
@@ -483,7 +611,7 @@ function homeModal(i) {
     <button class="close" onclick="closeModal()">×</button>
     <img src="${h.photo}" alt="${h.name}" style="width:100%;height:220px;object-fit:cover;border-radius:13px">
     <h2 style="font:500 26px Georgia,serif;color:var(--g)">${h.name}</h2>
-    <p class="meta">${h.area}, Bengaluru · ${h.sharing}</p>
+    <p class="meta">${h.area} · ${h.sharing}</p>
     <div class="budget">₹${h.rent.toLocaleString("en-IN")} / person / month</div>
     <p class="meta">Deposit estimate: ₹${h.deposit.toLocaleString("en-IN")}</p>
     <div class="chips">${h.features.map(x => `<span class="chip">${x}</span>`).join("")}</div>
@@ -526,6 +654,7 @@ function go(id) {
 }
 
 document.querySelectorAll("[data-go]").forEach(x => x.onclick = () => go(x.dataset.go));
+document.getElementById("count").textContent = people.length;
 renderFeature();
 renderProfiles();
 renderHomes();
