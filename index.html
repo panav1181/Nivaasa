@@ -14,13 +14,15 @@
 .brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:850;letter-spacing:-1px;color:var(--g);cursor:pointer}
 .mark{width:37px;height:37px;border-radius:12px;background:var(--g);color:white;display:grid;place-items:center}
 .desktop-nav{display:flex;align-items:center;gap:6px}
-.desktop-nav button{border:0;background:transparent;color:#647166;font-size:13px;font-weight:650;padding:9px 14px;border-radius:25px;transition:0.15s}
+.desktop-nav button{border:0;background:transparent;color:#647166;font-size:13px;font-weight:650;padding:9px 14px;border-radius:25px;transition:0.15s;display:inline-flex;align-items:center}
 .desktop-nav button:hover{background:var(--sage2);color:var(--g)}
 .desktop-nav button.active{background:var(--g);color:white;font-weight:750}
+.nav-badge{display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:white;font-size:9px;font-weight:800;min-width:16px;height:16px;border-radius:50%;padding:0 4px;margin-left:5px}
+.nav-badge:empty{display:none}
 .topright{display:flex;align-items:center;gap:12px}
 .city{font-size:12px;border:1px solid var(--line);padding:8px 13px;border-radius:25px;background:white;color:var(--g)}
 .mini-avatar{width:35px;height:35px;border-radius:50%;object-fit:cover;object-position:center 15%;cursor:pointer;background:#dce4d9}
-.shell{max-width:1120px;margin:auto;padding:27px 22px 100px}.page{display:none}.page.active{display:block}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:850;color:#859080}.head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:8px 0 20px}.head h1{font:500 39px/1.08 Georgia,serif;color:var(--g);letter-spacing:-1px;margin:8px 0}.sub{color:var(--muted);font-size:13px;line-height:1.55}.demo{font-size:10px;font-weight:850;letter-spacing:.8px;padding:8px 11px;border-radius:20px;background:#e6ede2;color:#173e31;white-space:nowrap}.intro{background:var(--g);color:white;border-radius:21px;padding:22px 25px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}.intro h2{font:500 26px Georgia,serif;margin:6px 0}.intro p{font-size:12px;color:#d5e0d5;line-height:1.6;margin:0;max-width:520px}.intro .eyebrow{color:#bbcfbd}.btn{border:0;border-radius:30px;padding:12px 17px;background:var(--g);color:white;font-size:12px;font-weight:800}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.light{background:var(--iv);color:var(--g)}.btn.outline{background:white;border:1px solid var(--line);color:var(--g)}.section{display:flex;align-items:center;justify-content:space-between;margin:24px 0 13px}.section h2{font:500 23px Georgia,serif;color:var(--g);margin:0}.link{border:0;background:none;color:var(--g2);font-size:12px;font-weight:800}
+.shell{max-width:1120px;margin:auto;padding:27px 22px 100px}.page{display:none}.page.active{display:block}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:850;color:#859080}.head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:8px 0 20px}.head h1{font:500 39px/1.08 Georgia,serif;color:var(--g);letter-spacing:-1px;margin:8px 0}.sub{color:var(--muted);font-size:13px;line-height:1.55}.demo{font-size:10px;font-weight:850;letter-spacing:.8px;padding:8px 11px;border-radius:20px;background:#e6ede2;color:#173e31;white-space:nowrap}.intro{background:var(--g);color:white;border-radius:21px;padding:22px 25px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}.intro h2{font:500 26px Georgia,serif;margin:6px 0}.intro p{font-size:12px;color:#d5e0d5;line-height:1.6;margin:0;max-width:520px}.intro .eyebrow{color:#bbcfbd}.btn{border:0;border-radius:30px;padding:12px 17px;background:var(--g);color:white;font-size:12px;font-weight:800}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.light{background:var(--iv);color:var(--g)}.btn.outline{background:white;border:1px solid var(--line);color:var(--g)}.btn.sm{padding:8px 13px;font-size:11px}.section{display:flex;align-items:center;justify-content:space-between;margin:24px 0 13px}.section h2{font:500 23px Georgia,serif;color:var(--g);margin:0}.link{border:0;background:none;color:var(--g2);font-size:12px;font-weight:800}
 
 .match-stage{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}
 .feature{background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:310px 1fr;min-height:420px}
@@ -44,7 +46,19 @@
 .profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.person{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden}
 .person-img{height:270px;position:relative;background:#dce4d9}
 .person-img img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
-.person-img .pill{position:absolute;top:10px;left:10px}.person-body{padding:13px}.person-body h3{margin:0 0 4px;font-size:14px;color:var(--g)}.meta{font-size:10px;color:var(--muted);line-height:1.5}.person-body .chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.person-body .chip{font-size:9px;padding:5px 7px}.person-foot{border-top:1px solid var(--line);padding-top:9px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted)}.person-foot b{font-size:13px;color:var(--g)}.person-actions{display:flex;gap:6px;margin-top:10px}.person-actions button{flex:1;padding:8px 5px;border-radius:9px;border:1px solid var(--line);background:white;color:var(--g);font-size:10px;font-weight:800}.person-actions .primary{background:var(--g);color:white}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.filter{background:white;border:1px solid var(--line);border-radius:25px;padding:8px 12px;color:#647166;font-size:10px;font-weight:750}.filter.on{background:var(--g);color:white;border-color:var(--g)}.searchrow{display:flex;gap:8px}.searchrow input,.searchrow select{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);font-size:12px;min-width:0}.searchrow input{flex:1}.matchlist{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.matchrow{display:flex;gap:12px;background:white;border:1px solid var(--line);border-radius:15px;padding:12px;align-items:center}.matchrow img{width:66px;height:66px;object-fit:cover;object-position:center 15%;border-radius:12px;background:#dce4d9}.matchrow strong{font-size:12px;color:var(--g)}.matchrow p{font-size:10px;color:var(--muted);margin:4px 0}.property-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.property{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden}.property img{width:100%;height:190px;object-fit:cover;background:#dce4d9;display:block}.property-body{padding:13px}.property h3{font-size:14px;color:var(--g);margin:0 0 5px}.property-price{font:500 19px Georgia,serif;color:var(--g);margin-top:9px}.property-price small{font:10px system-ui;color:var(--muted)}.property-note{font-size:9px;background:#f5e9df;color:#9a6749;padding:6px 8px;border-radius:20px;display:inline-block;margin-top:8px}.profile-hero{display:flex;align-items:center;gap:17px;background:white;border:1px solid var(--line);padding:20px;border-radius:18px}.profile-hero img{width:78px;height:78px;object-fit:cover;object-position:center 15%;border-radius:50%;background:#dce4d9}.profile-hero h2{font:500 24px Georgia,serif;color:var(--g);margin:0 0 4px}.pref-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.pref{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.pref b{display:block;color:var(--g);font-size:12px;margin:7px 0 3px}.pref span{font-size:10px;color:var(--muted)}.empty{padding:30px;text-align:center;background:white;border:1px dashed #cfd7ca;border-radius:16px;color:var(--muted);font-size:12px}.modalbg{display:none;position:fixed;inset:0;background:#10291f99;z-index:20;align-items:center;justify-content:center;padding:16px}.modalbg.show{display:flex}.modal{background:var(--white);border-radius:20px;max-width:490px;width:100%;max-height:90vh;overflow:auto;padding:21px;position:relative}.close{position:absolute;right:13px;top:13px;border:0;border-radius:50%;background:var(--sage);color:var(--g);width:30px;height:30px;z-index:2}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--g);color:white;padding:12px 18px;border-radius:30px;font-size:11px;opacity:0;transition:.2s;z-index:60;pointer-events:none}.toast.show{opacity:1}.bottom{display:none}
+.person-img .pill{position:absolute;top:10px;left:10px}.person-body{padding:13px}.person-body h3{margin:0 0 4px;font-size:14px;color:var(--g)}.meta{font-size:10px;color:var(--muted);line-height:1.5}.person-body .chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.person-body .chip{font-size:9px;padding:5px 7px}.person-foot{border-top:1px solid var(--line);padding-top:9px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted)}.person-foot b{font-size:13px;color:var(--g)}.person-actions{display:flex;gap:6px;margin-top:10px}.person-actions button{flex:1;padding:8px 5px;border-radius:9px;border:1px solid var(--line);background:white;color:var(--g);font-size:10px;font-weight:800}.person-actions .primary{background:var(--g);color:white}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.filter{background:white;border:1px solid var(--line);border-radius:25px;padding:8px 12px;color:#647166;font-size:10px;font-weight:750}.filter.on{background:var(--g);color:white;border-color:var(--g)}.searchrow{display:flex;gap:8px}.searchrow input,.searchrow select{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);font-size:12px;min-width:0}.searchrow input{flex:1}.matchlist{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.matchrow{display:flex;gap:12px;background:white;border:1px solid var(--line);border-radius:15px;padding:12px;align-items:center;justify-content:space-between}.matchrow-left{display:flex;gap:12px;align-items:center}.matchrow img{width:62px;height:62px;object-fit:cover;object-position:center 15%;border-radius:12px;background:#dce4d9}.matchrow strong{font-size:13px;color:var(--g)}.matchrow p{font-size:10px;color:var(--muted);margin:4px 0}.property-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.property{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden}.property img{width:100%;height:190px;object-fit:cover;background:#dce4d9;display:block}.property-body{padding:13px}.property h3{font-size:14px;color:var(--g);margin:0 0 5px}.property-price{font:500 19px Georgia,serif;color:var(--g);margin-top:9px}.property-price small{font:10px system-ui;color:var(--muted)}.property-note{font-size:9px;background:#f5e9df;color:#9a6749;padding:6px 8px;border-radius:20px;display:inline-block;margin-top:8px}.profile-hero{display:flex;align-items:center;gap:17px;background:white;border:1px solid var(--line);padding:20px;border-radius:18px}.profile-hero img{width:78px;height:78px;object-fit:cover;object-position:center 15%;border-radius:50%;background:#dce4d9}.profile-hero h2{font:500 24px Georgia,serif;color:var(--g);margin:0 0 4px}.pref-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.pref{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.pref b{display:block;color:var(--g);font-size:12px;margin:7px 0 3px}.pref span{font-size:10px;color:var(--muted)}.empty{padding:30px;text-align:center;background:white;border:1px dashed #cfd7ca;border-radius:16px;color:var(--muted);font-size:12px}.modalbg{display:none;position:fixed;inset:0;background:#10291f99;z-index:20;align-items:center;justify-content:center;padding:16px}.modalbg.show{display:flex}.modal{background:var(--white);border-radius:20px;max-width:490px;width:100%;max-height:90vh;overflow:auto;padding:21px;position:relative}.close{position:absolute;right:13px;top:13px;border:0;border-radius:50%;background:var(--sage);color:var(--g);width:30px;height:30px;z-index:2}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--g);color:white;padding:12px 18px;border-radius:30px;font-size:11px;opacity:0;transition:.2s;z-index:60;pointer-events:none}.toast.show{opacity:1}.bottom{display:none}
+
+/* Live Chat Styles */
+.chat-box{display:flex;flex-direction:column;height:68vh;max-height:520px}
+.chat-head{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.chat-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 15%;background:#dce4d9}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px 2px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:78%;padding:9px 13px;border-radius:14px;font-size:12px;line-height:1.45;word-wrap:break-word}
+.msg.me{align-self:flex-end;background:var(--g);color:white;border-bottom-right-radius:4px}
+.msg.them{align-self:flex-start;background:var(--sage2);color:var(--ink);border-bottom-left-radius:4px}
+.msg-time{font-size:9px;opacity:.65;margin-top:3px;text-align:right}
+.chat-input{display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.chat-input input{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:25px;background:white;font-size:12px}
 
 .onboard{position:fixed;inset:0;background:#10291f99;z-index:50;display:none;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(7px)}
 .onboard.show{display:flex}.survey{width:min(620px,100%);max-height:94vh;overflow:auto;background:var(--white);border-radius:23px;padding:24px;box-shadow:0 25px 90px #10291f44}
@@ -58,7 +72,7 @@
 
 @media(max-width:960px){.feature{grid-template-columns:1fr;min-height:auto}.photo{height:380px;min-height:380px}}
 @media(max-width:850px){.shell{padding:22px 17px 90px}.match-stage{grid-template-columns:minmax(0,1fr) 245px}.profile-grid{grid-template-columns:repeat(2,1fr)}.property-grid{grid-template-columns:repeat(2,1fr)}.desktop-nav button{padding:8px 10px;font-size:12px}.city{display:none}}
-@media(max-width:620px){.top{height:62px;padding:0 14px}.desktop-nav,.city{display:none}.shell{padding:18px 13px 90px}.head h1{font-size:32px}.head{align-items:start}.intro{padding:19px;align-items:flex-start;flex-direction:column}.intro h2{font-size:23px}.match-stage{grid-template-columns:1fr}.photo{height:360px;min-height:360px}.panel{order:2}.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.person-img{height:175px}.person-body{padding:10px}.person-body h3{font-size:12px}.property-grid{grid-template-columns:1fr 1fr;gap:9px}.property img{height:120px}.property-body{padding:10px}.property h3{font-size:12px}.matchlist{grid-template-columns:1fr}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fffef9ed;backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:10;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}.bottom button{border:0;background:none;color:#899187;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:53px}.bottom button span{font-size:18px}.bottom button.active{color:var(--g);font-weight:900}.pref-grid{gap:8px}.profile-hero{padding:14px}.profile-hero img{width:62px;height:62px}}
+@media(max-width:620px){.top{height:62px;padding:0 14px}.desktop-nav,.city{display:none}.shell{padding:18px 13px 90px}.head h1{font-size:32px}.head{align-items:start}.intro{padding:19px;align-items:flex-start;flex-direction:column}.intro h2{font-size:23px}.match-stage{grid-template-columns:1fr}.photo{height:360px;min-height:360px}.panel{order:2}.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.person-img{height:175px}.person-body{padding:10px}.person-body h3{font-size:12px}.property-grid{grid-template-columns:1fr 1fr;gap:9px}.property img{height:120px}.property-body{padding:10px}.property h3{font-size:12px}.matchlist{grid-template-columns:1fr}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fffef9ed;backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:10;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}.bottom button{border:0;background:none;color:#899187;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:53px;position:relative}.bottom button span:first-child{font-size:18px}.bottom .nav-badge{position:absolute;top:2px;right:6px;margin-left:0}.bottom button.active{color:var(--g);font-weight:900}.pref-grid{gap:8px}.profile-hero{padding:14px}.profile-hero img{width:62px;height:62px}}
 @media(max-width:520px){.survey{padding:18px}.survey-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -68,7 +82,7 @@
  <div class="brand" onclick="go('discover')"><div class="mark">⌂</div>nivaasa.</div>
  <nav class="desktop-nav">
   <button class="active" data-go="discover">Discover</button>
-  <button data-go="connections">Matches</button>
+  <button data-go="connections">Matches<span class="nav-badge" id="matchBadgeDesktop"></span></button>
   <button data-go="homes">Homes</button>
   <button data-go="groups">Groups</button>
   <button data-go="profile">Profile</button>
@@ -95,7 +109,11 @@
 
 <section class="page" id="connections">
  <div class="eyebrow">YOUR PEOPLE</div>
- <div class="head"><div><h1>Connections.</h1><div class="sub">Likes and saved profiles are synced with your Supabase account.</div></div><span class="demo">LIVE SYNC</span></div>
+ <div class="head"><div><h1>Connections.</h1><div class="sub">When two users like each other, a mutual match unlocks real-time messaging.</div></div><span class="demo">LIVE CHAT READY</span></div>
+ <div class="section"><h2>Mutual matches</h2></div>
+ <div class="matchlist" id="mutualMatches"></div>
+ <div class="section"><h2>Who liked you</h2></div>
+ <div class="matchlist" id="incomingLikes"></div>
  <div class="section"><h2>People you've liked</h2></div>
  <div class="matchlist" id="liked"></div>
 </section>
@@ -136,13 +154,13 @@
 
 <nav class="bottom">
  <button class="active" data-go="discover"><span>♡</span>Discover</button>
- <button data-go="connections"><span>✉</span>Matches</button>
+ <button data-go="connections"><span>✉</span>Matches<span class="nav-badge" id="matchBadgeMobile"></span></button>
  <button data-go="homes"><span>⌂</span>Homes</button>
  <button data-go="groups"><span>♧</span>Groups</button>
  <button data-go="profile"><span>◉</span>Profile</button>
 </nav>
 
-<!-- AUTH MODAL (Sign Up / Log In) -->
+<!-- AUTH MODAL -->
 <div class="onboard" id="authModal"><div class="survey" style="width:min(440px,100%)">
  <div class="brand" style="font-size:20px"><div class="mark">⌂</div>nivaasa.</div>
  <div class="eyebrow" style="margin-top:18px">WELCOME TO NIVAASA</div>
@@ -199,7 +217,6 @@ const SUPABASE_URL = 'https://icjqcgqbsvkffzfvcyhb.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_wL9AxwN82VUUfaiuvL-UAg_BCmx_tEp';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// Fallback survey profiles shown if database has few real signups yet
 const fallbackPeople = [
   {id:"demo-1",name:"Kalpa Jyoti Baruah",age:18,college:"Swadeshi Senior Secondary School",course:"Class 11 · Narengi, Guwahati",budget:8000,score:95,photo_url:"images/kalpa.jpg",tags:["Ambivert","Cooking together","Lively","Pet-friendly"],bio:"Anytime up for conversations and cooking together. Looking for an honest, loyal roommate in Narengi who enjoys spending time together and prefers taking turns with chores.",routine:"Balanced",sleep:"Flexible schedule",food:"Non-vegetarian",clean:"Organised",social:"Social and lively"},
   {id:"demo-2",name:"Dinangkit Kalita",age:20,college:"JB Law College",course:"UG 2nd Year · Santipur, Guwahati",budget:13500,score:93,photo_url:"images/dinangkit.jpg",tags:["Non-smoker","Lively","Social","Pet-friendly"],bio:"2nd year law student in Santipur looking to share a flat. Strictly no smoking or drinking—looking for someone whose vibe matches and who enjoys a lively, friendly apartment.",routine:"Night owl",sleep:"12:00 AM – 5:30 AM",food:"Non-vegetarian",clean:"Organised",social:"Social and lively"},
@@ -221,10 +238,10 @@ const homes = [
 ];
 
 let people = [...fallbackPeople];
-let current = 0, likedIds = [], savedIds = [], tag = "All";
+let current = 0, likedIds = [], likedMeIds = [], savedIds = [], tag = "All";
 let authUser = null, userProfile = null, authMode = 'signup';
+let activeChatPartner = null, chatChannel = null, likesChannel = null;
 
-// Image fallback to initials SVG
 document.addEventListener("error", function(e) {
   if (e.target && e.target.tagName === "IMG" && !e.target.dataset.fallback) {
     e.target.dataset.fallback = "1";
@@ -235,9 +252,6 @@ document.addEventListener("error", function(e) {
   }
 }, true);
 
-// =========================================================
-// 2. AUTHENTICATION (SUPABASE AUTH)
-// =========================================================
 function switchAuthMode(mode) {
   authMode = mode;
   document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
@@ -264,12 +278,9 @@ async function submitAuth() {
   btn.disabled = true;
   btn.textContent = "Please wait...";
   try {
-    let res;
-    if (authMode === "signup") {
-      res = await sb.auth.signUp({ email, password });
-    } else {
-      res = await sb.auth.signInWithPassword({ email, password });
-    }
+    const res = authMode === "signup"
+      ? await sb.auth.signUp({ email, password })
+      : await sb.auth.signInWithPassword({ email, password });
     if (res.error) throw res.error;
     authUser = res.data.user;
     if (!authUser) throw new Error("Check your email inbox to confirm your account, then log in.");
@@ -286,18 +297,16 @@ async function submitAuth() {
 }
 
 async function signOut() {
+  if (chatChannel) { sb.removeChannel(chatChannel); chatChannel = null; }
+  if (likesChannel) { sb.removeChannel(likesChannel); likesChannel = null; }
   await sb.auth.signOut();
-  authUser = null;
-  userProfile = null;
-  likedIds = [];
-  savedIds = [];
+  authUser = null; userProfile = null;
+  likedIds = []; likedMeIds = []; savedIds = [];
+  updateMatchBadges(0);
   document.getElementById("authModal").classList.add("show");
   toast("Logged out.");
 }
 
-// =========================================================
-// 3. LOAD PROFILE, DISCOVER FEED & INTERACTIONS
-// =========================================================
 async function initApp() {
   const { data: { session } } = await sb.auth.getSession();
   if (session && session.user) {
@@ -313,8 +322,9 @@ async function initApp() {
 async function loadAppData() {
   if (!authUser) return;
   document.getElementById("profileEmail").textContent = authUser.email;
+  document.getElementById("profileName").textContent = "Finish your profile";
+  document.getElementById("profileMeta").textContent = "Click Edit profile below to sync with Supabase";
 
-  // 1. Fetch current user's profile
   const { data: myProfile } = await sb.from("profiles").select("*").eq("id", authUser.id).maybeSingle();
   if (myProfile) {
     userProfile = myProfile;
@@ -323,7 +333,6 @@ async function loadAppData() {
     openProfileEditor();
   }
 
-  // 2. Fetch other real profiles from Supabase
   const { data: dbProfiles, error } = await sb.from("profiles").select("*").neq("id", authUser.id);
   if (!error && dbProfiles && dbProfiles.length > 0) {
     people = [...dbProfiles, ...fallbackPeople];
@@ -333,14 +342,48 @@ async function loadAppData() {
     document.getElementById("feedSourceLabel").textContent = "SURVEY & LIVE FEED";
   }
 
-  // 3. Fetch user's saved/liked interactions
-  const { data: ints } = await sb.from("interactions").select("to_user, action").eq("from_user", authUser.id);
-  if (ints) {
-    likedIds = ints.filter(x => x.action === "like").map(x => x.to_user);
-    savedIds = ints.filter(x => x.action === "save").map(x => x.to_user);
+  const { data: sentInts } = await sb.from("interactions").select("to_user, action").eq("from_user", authUser.id);
+  if (sentInts) {
+    likedIds = sentInts.filter(x => x.action === "like").map(x => x.to_user);
+    savedIds = sentInts.filter(x => x.action === "save").map(x => x.to_user);
+  }
+  const { data: recvInts } = await sb.from("interactions").select("from_user").eq("to_user", authUser.id).eq("action", "like");
+  if (recvInts) {
+    likedMeIds = recvInts.map(x => x.from_user);
   }
 
+  subscribeToIncomingLikes();
   updateMatches();
+}
+
+function subscribeToIncomingLikes() {
+  if (!authUser) return;
+  if (likesChannel) sb.removeChannel(likesChannel);
+  likesChannel = sb.channel("nivaasa-likes")
+    .on(
+      "postgres_changes",
+      { event: "INSERT", schema: "public", table: "interactions", filter: `to_user=eq.${authUser.id}` },
+      payload => {
+        if (payload.new.action === "like") {
+          const senderId = payload.new.from_user;
+          if (!likedMeIds.includes(senderId)) {
+            likedMeIds.push(senderId);
+            const sender = people.find(p => p.id === senderId);
+            toast(sender ? `${sender.name} liked your profile! Check Matches.` : "Someone liked your profile!");
+            renderConnections();
+          }
+        }
+      }
+    )
+    .subscribe();
+}
+
+function updateMatchBadges(incomingCount) {
+  const txt = incomingCount > 0 ? String(incomingCount) : "";
+  const d = document.getElementById("matchBadgeDesktop");
+  const m = document.getElementById("matchBadgeMobile");
+  if (d) d.textContent = txt;
+  if (m) m.textContent = txt;
 }
 
 function renderMyProfile() {
@@ -394,9 +437,7 @@ async function saveProfileToSupabase() {
     return;
   }
 
-  btn.disabled = true;
-  btn.textContent = "Saving...";
-
+  btn.disabled = true; btn.textContent = "Saving...";
   try {
     let photoUrl = userProfile?.photo_url || "";
     const fileInput = document.getElementById("sphoto");
@@ -411,9 +452,7 @@ async function saveProfileToSupabase() {
     }
 
     const row = {
-      id: authUser.id,
-      name,
-      age,
+      id: authUser.id, name, age,
       city: document.getElementById("scity").value,
       college,
       course: document.getElementById("scourse").value.trim(),
@@ -440,14 +479,10 @@ async function saveProfileToSupabase() {
     errBox.textContent = err.message || "Could not save profile.";
     errBox.style.display = "block";
   } finally {
-    btn.disabled = false;
-    btn.textContent = "Save profile →";
+    btn.disabled = false; btn.textContent = "Save profile →";
   }
 }
 
-// =========================================================
-// 4. COMPATIBILITY SCORING & INTERACTIONS
-// =========================================================
 function compatibility(p) {
   if (!userProfile) return p.score || 88;
   const score = (match) => match ? 100 : 40;
@@ -458,14 +493,7 @@ function compatibility(p) {
   const foodScore = score(userProfile.food === "No preference" || p.food === userProfile.food);
   const socialScore = score(p.social === userProfile.social || p.social === "Balanced / occasional guests" || userProfile.social === "Balanced / occasional guests");
   const sleepScore = score((p.routine === "Night owl" && !userProfile.sleep.includes("Early")) || (p.routine === "Early bird" && userProfile.sleep.includes("Early")) || p.routine === userProfile.routine || p.sleep === "Flexible schedule");
-  p.why = [
-    ["Budget alignment", budgetScore],
-    ["Daily routine", routineScore],
-    ["Cleanliness", cleanScore],
-    ["Food habits", foodScore],
-    ["Social lifestyle", socialScore],
-    ["Sleep schedule", sleepScore]
-  ];
+  p.why = [["Budget alignment", budgetScore], ["Daily routine", routineScore], ["Cleanliness", cleanScore], ["Food habits", foodScore], ["Social lifestyle", socialScore], ["Sleep schedule", sleepScore]];
   return Math.round(budgetScore * 0.25 + routineScore * 0.20 + cleanScore * 0.20 + foodScore * 0.15 + socialScore * 0.10 + sleepScore * 0.10);
 }
 
@@ -481,7 +509,7 @@ function renderAll() {
   renderFeature();
   renderProfiles();
   renderHomes();
-  renderLiked();
+  renderConnections();
   document.getElementById("groupcards").innerHTML = people.slice(0, 3).map((p, i) => personCard(p, i)).join("");
 }
 
@@ -533,10 +561,12 @@ async function recordInteraction(targetId, action) {
   await sb.from("interactions").insert({ from_user: authUser.id, to_user: targetId, action }).select();
 }
 
-function next() {
-  current = (current + 1 + people.length) % people.length;
-  renderFeature();
+async function removeInteraction(targetId, action) {
+  if (!authUser || String(targetId).startsWith("demo-")) return;
+  await sb.from("interactions").delete().eq("from_user", authUser.id).eq("to_user", targetId).eq("action", action);
 }
+
+function next() { current = (current + 1 + people.length) % people.length; renderFeature(); }
 
 async function likeCurrent() {
   const p = people[current];
@@ -544,8 +574,8 @@ async function likeCurrent() {
     likedIds.push(p.id);
     await recordInteraction(p.id, "like");
   }
-  renderLiked();
-  toast(`Liked ${p.name}!`);
+  renderConnections();
+  toast(likedMeIds.includes(p.id) ? `It's a match with ${p.name}! Open Matches to chat.` : `Liked ${p.name}!`);
   next();
 }
 
@@ -605,6 +635,7 @@ async function savePerson(i) {
   const p = people[i];
   if (savedIds.includes(p.id)) {
     savedIds = savedIds.filter(x => x !== p.id);
+    await removeInteraction(p.id, "save");
     toast("Removed from saved");
   } else {
     savedIds.push(p.id);
@@ -616,6 +647,7 @@ async function savePerson(i) {
 
 function profileModal(i) {
   const p = people[i];
+  const isMutual = likedIds.includes(p.id) && likedMeIds.includes(p.id);
   document.getElementById("modal").innerHTML = `
     <button class="close" onclick="closeModal()">×</button>
     <img src="${p.photo_url || ''}" alt="${p.name}" style="width:100%;height:300px;object-fit:cover;object-position:center 15%;border-radius:13px">
@@ -628,7 +660,10 @@ function profileModal(i) {
       <b style="font-size:12px;color:var(--g)">Lifestyle details</b>
       <p class="meta" style="line-height:2">Routine: ${p.routine}<br>Sleep: ${p.sleep}<br>Food: ${p.food}<br>Cleanliness: ${p.clean}<br>Social: ${p.social}<br>Budget: ₹${Number(p.budget).toLocaleString("en-IN")}/month</p>
     </div>
-    <button class="btn" style="width:100%;margin-top:14px" onclick="modalLike(${i})">♡ Express interest</button>`;
+    ${isMutual
+      ? `<button class="btn" style="width:100%;margin-top:14px" onclick="openChat('${p.id}')">💬 Open chat</button>`
+      : `<button class="btn" style="width:100%;margin-top:14px" onclick="modalLike(${i})">♡ Express interest</button>`
+    }`;
   document.getElementById("modalbg").classList.add("show");
 }
 
@@ -639,11 +674,155 @@ async function modalLike(i) {
     await recordInteraction(p.id, "like");
   }
   closeModal();
-  renderLiked();
-  toast(`Liked ${p.name}!`);
+  renderConnections();
+  toast(likedMeIds.includes(p.id) ? `It's a match with ${p.name}! Open Matches to chat.` : `Liked ${p.name}!`);
 }
 
-function closeModal() { document.getElementById("modalbg").classList.remove("show"); }
+function renderConnections() {
+  const mutuals = people.filter(p => likedIds.includes(p.id) && likedMeIds.includes(p.id));
+  document.getElementById("mutualMatches").innerHTML = mutuals.length
+    ? mutuals.map(p => `
+      <div class="matchrow">
+        <div class="matchrow-left">
+          <img src="${p.photo_url || ''}" alt="${p.name}">
+          <div>
+            <strong>${p.name}</strong>
+            <p>${p.college}</p>
+            <span class="chip">✦ Mutual · ${p.score}%</span>
+          </div>
+        </div>
+        <button class="btn sm" onclick="openChat('${p.id}')">Message</button>
+      </div>`).join("")
+    : `<div class="empty" style="grid-column:1/-1">No mutual matches yet. When a real user likes you back, you can chat here instantly.</div>`;
+
+  const incoming = people.filter(p => likedMeIds.includes(p.id) && !likedIds.includes(p.id));
+  updateMatchBadges(incoming.length);
+
+  document.getElementById("incomingLikes").innerHTML = incoming.length
+    ? incoming.map(p => {
+        const idx = people.findIndex(x => x.id === p.id);
+        return `
+        <div class="matchrow">
+          <div class="matchrow-left">
+            <img src="${p.photo_url || ''}" alt="${p.name}">
+            <div>
+              <strong>${p.name}</strong>
+              <p>${p.college} · ${p.score}% compatible</p>
+              <span class="chip" style="background:#f6e6da;color:#965d3c">Liked you</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn outline sm" onclick="profileModal(${idx})">View</button>
+            <button class="btn sm" onclick="modalLike(${idx})">Like back</button>
+          </div>
+        </div>`;
+      }).join("")
+    : `<div class="empty" style="grid-column:1/-1">No new incoming likes right now.</div>`;
+
+  const oneWayLikes = people.filter(p => likedIds.includes(p.id) && !likedMeIds.includes(p.id));
+  document.getElementById("liked").innerHTML = oneWayLikes.length
+    ? oneWayLikes.map(p => `
+      <div class="matchrow">
+        <div class="matchrow-left">
+          <img src="${p.photo_url || ''}" alt="${p.name}">
+          <div>
+            <strong>${p.name}</strong>
+            <p>${p.college}</p>
+            <span class="chip">${p.score}% compatible</span>
+          </div>
+        </div>
+      </div>`).join("")
+    : `<div class="empty" style="grid-column:1/-1">No pending likes yet. Express interest in a profile to see them here.</div>`;
+}
+
+// =========================================================
+// REAL-TIME CHAT (SUPABASE REALTIME)
+// =========================================================
+async function openChat(partnerId) {
+  const p = people.find(x => x.id === partnerId);
+  if (!p || !authUser) return;
+  activeChatPartner = p;
+
+  document.getElementById("modal").innerHTML = `
+    <button class="close" onclick="closeModal()">×</button>
+    <div class="chat-box">
+      <div class="chat-head">
+        <img src="${p.photo_url || ''}" alt="${p.name}">
+        <div>
+          <strong style="color:var(--g);font-size:14px">${p.name}</strong>
+          <div class="meta">${p.college} · ${p.score}% match</div>
+        </div>
+      </div>
+      <div class="chat-msgs" id="chatMsgs"><div class="meta" style="text-align:center;margin-top:20px">Loading messages...</div></div>
+      <div class="chat-input">
+        <input id="chatInput" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="btn sm" onclick="sendMessage()">Send</button>
+      </div>
+    </div>`;
+  document.getElementById("modalbg").classList.add("show");
+
+  const { data: msgs } = await sb
+    .from("messages")
+    .select("*")
+    .or(`and(sender_id.eq.${authUser.id},receiver_id.eq.${p.id}),and(sender_id.eq.${p.id},receiver_id.eq.${authUser.id})`)
+    .order("created_at", { ascending: true });
+
+  const container = document.getElementById("chatMsgs");
+  container.innerHTML = "";
+  if (msgs && msgs.length) {
+    msgs.forEach(appendMsgBubble);
+  } else {
+    container.innerHTML = `<div class="meta" style="text-align:center;margin-top:20px">Say hi to ${p.name}!</div>`;
+  }
+
+  if (chatChannel) sb.removeChannel(chatChannel);
+  chatChannel = sb.channel("nivaasa-chat")
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, payload => {
+      const m = payload.new;
+      const isThisConvo =
+        (m.sender_id === authUser.id && m.receiver_id === p.id) ||
+        (m.sender_id === p.id && m.receiver_id === authUser.id);
+      if (isThisConvo) {
+        if (container.querySelector(".meta")) container.innerHTML = "";
+        appendMsgBubble(m);
+      }
+    })
+    .subscribe();
+}
+
+function appendMsgBubble(m) {
+  const container = document.getElementById("chatMsgs");
+  if (!container) return;
+  const mine = m.sender_id === authUser.id;
+  const div = document.createElement("div");
+  div.className = "msg " + (mine ? "me" : "them");
+  const time = new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  div.innerHTML = `<div>${escapeHtml(m.content)}</div><div class="msg-time">${time}</div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+async function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const content = input.value.trim();
+  if (!content || !activeChatPartner || !authUser) return;
+  input.value = "";
+  await sb.from("messages").insert({
+    sender_id: authUser.id,
+    receiver_id: activeChatPartner.id,
+    content
+  });
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function closeModal() {
+  if (chatChannel) { sb.removeChannel(chatChannel); chatChannel = null; }
+  activeChatPartner = null;
+  document.getElementById("modalbg").classList.remove("show");
+}
 
 function propertyCard(h, i) {
   return `
@@ -673,30 +852,13 @@ function homeModal(i) {
   document.getElementById("modalbg").classList.add("show");
 }
 
-function renderHomes() {
-  document.getElementById("properties").innerHTML = homes.map(propertyCard).join("");
-}
-
-function renderLiked() {
-  const likedPeople = people.filter(p => likedIds.includes(p.id));
-  document.getElementById("liked").innerHTML = likedPeople.length
-    ? likedPeople.map(p => `
-      <div class="matchrow">
-        <img src="${p.photo_url || ''}" alt="${p.name}">
-        <div>
-          <strong>${p.name}</strong>
-          <p>${p.college}</p>
-          <span class="chip">${p.score}% compatible</span>
-        </div>
-      </div>`).join("")
-    : `<div class="empty" style="grid-column:1/-1">No likes yet. Express interest in a profile to see them here.</div>`;
-}
+function renderHomes() { document.getElementById("properties").innerHTML = homes.map(propertyCard).join(""); }
 
 function toast(s) {
   const t = document.getElementById("toast");
   t.textContent = s;
   t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2300);
+  setTimeout(() => t.classList.remove("show"), 2500);
 }
 
 function go(id) {
@@ -704,7 +866,7 @@ function go(id) {
   document.getElementById(id).classList.add("active");
   document.querySelectorAll("[data-go]").forEach(x => x.classList.toggle("active", x.dataset.go === id));
   window.scrollTo({top: 0, behavior: "smooth"});
-  if (id === "connections") renderLiked();
+  if (id === "connections") renderConnections();
 }
 
 document.querySelectorAll("[data-go]").forEach(x => x.onclick = () => go(x.dataset.go));
