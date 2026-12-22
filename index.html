@@ -256,7 +256,7 @@ async function enablePushNotifications() {
     auth: keys.auth
   }, { onConflict: "endpoint" });
 
-  toast(error ? "Could not save notification settings." : "Phone notifications enabled!");
+  toast(error ? "Error: " + error.message : "Phone notifications enabled!");
 }
 
 const fallbackPeople = [
