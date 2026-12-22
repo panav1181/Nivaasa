@@ -128,7 +128,7 @@
 <section class="page" id="groups">
  <div class="eyebrow">GROUPMATCH</div>
  <div class="head"><div><h1>Find your circle.</h1><div class="sub">Build a compatible group of two or three future flatmates.</div></div><span class="demo">COMING SOON</span></div>
- <div class="intro"><div><div class="eyebrow">SHARED LIVING, BETTER PLANNED</div><h2>Good chemistry. Shared goals.</h2><p>Bring together people with similar budgets, routines and expectations before choosing a place.</p></div><button class="btn light" onclick="toast('Group creation launches in Milestone 4')">Create a group</button></div>
+ <div class="intro"><div><div class="eyebrow">SHARED LIVING, BETTER PLANNED</div><h2>Good chemistry. Shared goals.</h2><p>Bring together people with similar budgets, routines and expectations before choosing a place.</p></div><button class="btn light" onclick="toast('Group creation launches in Milestone 3')">Create a group</button></div>
  <div class="profile-grid" id="groupcards"></div>
 </section>
 
@@ -241,6 +241,7 @@ let people = [...fallbackPeople];
 let current = 0, likedIds = [], likedMeIds = [], savedIds = [], tag = "All";
 let authUser = null, userProfile = null, authMode = 'signup';
 let activeChatPartner = null, chatChannel = null, likesChannel = null;
+let msgNotifChannel = null, unreadMsgCount = 0;
 
 document.addEventListener("error", function(e) {
   if (e.target && e.target.tagName === "IMG" && !e.target.dataset.fallback) {
@@ -299,6 +300,8 @@ async function submitAuth() {
 async function signOut() {
   if (chatChannel) { sb.removeChannel(chatChannel); chatChannel = null; }
   if (likesChannel) { sb.removeChannel(likesChannel); likesChannel = null; }
+  if (msgNotifChannel) { sb.removeChannel(msgNotifChannel); msgNotifChannel = null; }
+  unreadMsgCount = 0;
   await sb.auth.signOut();
   authUser = null; userProfile = null;
   likedIds = []; likedMeIds = []; savedIds = [];
@@ -353,6 +356,7 @@ async function loadAppData() {
   }
 
   subscribeToIncomingLikes();
+  subscribeToIncomingMessages();
   updateMatches();
 }
 
@@ -378,8 +382,31 @@ function subscribeToIncomingLikes() {
     .subscribe();
 }
 
+function subscribeToIncomingMessages() {
+  if (!authUser) return;
+  if (msgNotifChannel) sb.removeChannel(msgNotifChannel);
+  msgNotifChannel = sb.channel("nivaasa-msg-notifs")
+    .on(
+      "postgres_changes",
+      { event: "INSERT", schema: "public", table: "messages", filter: `receiver_id=eq.${authUser.id}` },
+      payload => {
+        const m = payload.new;
+        const chatIsOpenWithSender = activeChatPartner && activeChatPartner.id === m.sender_id;
+        if (!chatIsOpenWithSender) {
+          unreadMsgCount++;
+          const sender = people.find(p => p.id === m.sender_id);
+          const name = sender ? sender.name : "A match";
+          toast(`New message from ${name}: "${m.content.slice(0, 40)}"`);
+          renderConnections();
+        }
+      }
+    )
+    .subscribe();
+}
+
 function updateMatchBadges(incomingCount) {
-  const txt = incomingCount > 0 ? String(incomingCount) : "";
+  const total = incomingCount + unreadMsgCount;
+  const txt = total > 0 ? String(total) : "";
   const d = document.getElementById("matchBadgeDesktop");
   const m = document.getElementById("matchBadgeMobile");
   if (d) d.textContent = txt;
@@ -742,6 +769,8 @@ async function openChat(partnerId) {
   const p = people.find(x => x.id === partnerId);
   if (!p || !authUser) return;
   activeChatPartner = p;
+  unreadMsgCount = 0;
+  renderConnections();
 
   document.getElementById("modal").innerHTML = `
     <button class="close" onclick="closeModal()">×</button>
