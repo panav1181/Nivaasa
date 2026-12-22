@@ -7,6 +7,7 @@
 <title>Nivaasa — Match With Compatible Roommates Before You Rent</title>
 <meta name="description" content="Nivaasa helps students and young professionals in India find compatible roommates based on budget, sleep schedule, and lifestyle before sharing a home." />
 <meta name="robots" content="index, follow" />
+<link rel="manifest" href="manifest.json" />
 <style>
 :root{--g:#173e31;--g2:#285743;--iv:#f7f5ed;--white:#fffefa;--sage:#e6ede2;--sage2:#f0f3ec;--orange:#c17b53;--ink:#29392f;--muted:#788278;--line:#e8e6dc}
 *{box-sizing:border-box}body{margin:0;background:var(--iv);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -139,6 +140,7 @@
  <div style="display:flex;gap:10px;justify-content:flex-end;margin:12px 0 18px;flex-wrap:wrap">
   <button class="btn outline" onclick="openProfileEditor()">✎ Edit profile & photo</button>
   <button class="btn outline" style="color:#a04020" onclick="signOut()">Log out</button>
+  <button class="btn outline" onclick="enablePushNotifications()">🔔 Enable push notifications</button>
  </div>
  <div class="section"><h2>Your living preferences</h2></div>
  <div class="pref-grid">
@@ -216,6 +218,46 @@
 const SUPABASE_URL = 'https://icjqcgqbsvkffzfvcyhb.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_wL9AxwN82VUUfaiuvL-UAg_BCmx_tEp';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const VAPID_PUBLIC_KEY = 'BJxkDFtlrPSJsP2GtJhD-M2rv8C9444twYyRfn89rVlUmFXNEcY5ZT6qEbjBBsxpfsWhxRmHLfdBSoZjSlb5Ogs';
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = window.atob(base64);
+  const outputArray = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+  return outputArray;
+}
+
+async function enablePushNotifications() {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+    toast("Push notifications aren't supported in this browser.");
+    return;
+  }
+  if (!authUser) {
+    toast("Please log in first.");
+    return;
+  }
+  const permission = await Notification.requestPermission();
+  if (permission !== "granted") {
+    toast("Notification permission denied.");
+    return;
+  }
+  const reg = await navigator.serviceWorker.register("/sw.js");
+  const sub = await reg.pushManager.subscribe({
+    userVisibleOnly: true,
+    applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+  });
+  const keys = sub.toJSON().keys;
+  const { error } = await sb.from("push_subscriptions").upsert({
+    user_id: authUser.id,
+    endpoint: sub.endpoint,
+    p256dh: keys.p256dh,
+    auth: keys.auth
+  }, { onConflict: "endpoint" });
+
+  toast(error ? "Could not save notification settings." : "Phone notifications enabled!");
+}
 
 const fallbackPeople = [
   {id:"demo-1",name:"Kalpa Jyoti Baruah",age:18,college:"Swadeshi Senior Secondary School",course:"Class 11 · Narengi, Guwahati",budget:8000,score:95,photo_url:"images/kalpa.jpg",tags:["Ambivert","Cooking together","Lively","Pet-friendly"],bio:"Anytime up for conversations and cooking together. Looking for an honest, loyal roommate in Narengi who enjoys spending time together and prefers taking turns with chores.",routine:"Balanced",sleep:"Flexible schedule",food:"Non-vegetarian",clean:"Organised",social:"Social and lively"},
@@ -586,6 +628,15 @@ function renderFeature() {
 async function recordInteraction(targetId, action) {
   if (!authUser || String(targetId).startsWith("demo-")) return;
   await sb.from("interactions").insert({ from_user: authUser.id, to_user: targetId, action }).select();
+ if (action === "like") {
+  sb.functions.invoke("send-push", {
+    body: {
+      recipient_id: targetId,
+      title: "New like on Nivaasa!",
+      body: `${userProfile?.name || "Someone"} liked your profile. Open Matches to see!`
+    }
+  });
+}
 }
 
 async function removeInteraction(targetId, action) {
@@ -841,6 +892,13 @@ async function sendMessage() {
     receiver_id: activeChatPartner.id,
     content
   });
+ sb.functions.invoke("send-push", {
+  body: {
+    recipient_id: activeChatPartner.id,
+    title: `Message from ${userProfile?.name || "your match"}`,
+    body: content.slice(0, 80)
+  }
+});
 }
 
 function escapeHtml(s) {
